@@ -1,14 +1,14 @@
 {
   "note": "Owned by refresher agent + GitHub Actions data-refresh workflow. Sources: NASDAQ public API (primary) + Cboe delayed-quotes CDN (secondary) + CNBC restQuote (tertiary, full coverage) — see scripts/scrape-quotes.mjs header for the 2026-08-18 session-aware redesign and the Yahoo/Stooq removal rationale. quotes[sym].price/changePct/verified describe the official REGULAR-SESSION close only; a live pre/after-hours (or intraday) print, when available, is reported separately under quotes[sym].extended and is NEVER blended into the verified close. Kapture (TradingView) imports merge into perSource.kapture (regular only).",
-  "updated": "2026-12-02T16:36:23Z",
-  "asOfDate": "2026-12-02",
+  "updated": "2026-12-03T13:04:15Z",
+  "asOfDate": "2026-12-03",
   "agent": "refresher",
   "sources": [
     "nasdaq",
     "cboe",
     "cnbc"
   ],
-  "session": "closed",
+  "session": "pre-market",
   "tolerance": 0.002,
   "toleranceByClass": {
     "equity": 0.002,
@@ -17,740 +17,830 @@
   },
   "quotes": {
     "GOOGL": {
-      "price": 293.075,
-      "change": -6.905,
-      "changePct": -2.3018,
-      "prevClose": 299.98,
+      "price": 291.63,
+      "change": -8.345,
+      "changePct": -2.7819,
+      "prevClose": 299.975,
       "regularSessionDate": "2026-12-02",
       "verified": true,
-      "sourceCount": 2,
+      "sourceCount": 3,
       "assetClass": "equity",
       "perSource": {
-        "cboe": 293.075,
-        "cnbc": 292.69
+        "nasdaq": 291.63,
+        "cboe": 291.63,
+        "cnbc": 291.63
       },
-      "lastUpdated": "2026-12-02T16:36:20Z",
+      "lastUpdated": "2026-12-03T13:04:13Z",
       "verifiedBy": [
+        "nasdaq",
         "cboe",
         "cnbc"
       ],
       "extended": {
-        "price": 292.675,
-        "changePct": -0.1365,
-        "verified": false,
-        "sessionType": null,
+        "price": 287.06,
+        "changePct": -1.5671,
+        "verified": true,
+        "sessionType": "pre-market",
         "perSource": {
-          "nasdaq": 292.675,
-          "cnbc": 298.61
+          "nasdaq": 287.06,
+          "cnbc": 287.2
         }
       }
     },
     "CLS": {
-      "price": 225.275,
-      "change": -5.015,
-      "changePct": -2.1777,
+      "price": 229.89,
+      "change": -0.4,
+      "changePct": -0.1737,
       "prevClose": 230.29,
       "regularSessionDate": "2026-12-02",
       "verified": true,
-      "sourceCount": 2,
+      "sourceCount": 3,
       "assetClass": "equity",
       "perSource": {
-        "cboe": 225.275,
-        "cnbc": 225.49
+        "nasdaq": 229.89,
+        "cboe": 229.88,
+        "cnbc": 229.88
       },
-      "lastUpdated": "2026-12-02T16:36:20Z",
+      "lastUpdated": "2026-12-03T13:04:13Z",
       "verifiedBy": [
+        "nasdaq",
         "cboe",
         "cnbc"
       ],
       "extended": {
-        "price": 225.675,
-        "changePct": 0.1776,
-        "verified": false,
-        "sessionType": null,
+        "price": 227.9,
+        "changePct": -0.8656,
+        "verified": true,
+        "sessionType": "pre-market",
         "perSource": {
-          "nasdaq": 225.675,
-          "cnbc": 224.07
+          "nasdaq": 227.9,
+          "cnbc": 227.56
         }
       }
     },
     "AVGO": {
-      "price": 337.815,
-      "change": -4.045,
-      "changePct": -1.1832,
+      "price": 340.36,
+      "change": -1.5,
+      "changePct": -0.4388,
       "prevClose": 341.86,
       "regularSessionDate": "2026-12-02",
       "verified": true,
-      "sourceCount": 2,
+      "sourceCount": 3,
       "assetClass": "equity",
       "perSource": {
-        "cboe": 337.815,
-        "cnbc": 337.93
+        "nasdaq": 340.36,
+        "cboe": 340.36,
+        "cnbc": 340.36
       },
-      "lastUpdated": "2026-12-02T16:36:20Z",
+      "lastUpdated": "2026-12-03T13:04:13Z",
       "verifiedBy": [
+        "nasdaq",
         "cboe",
         "cnbc"
       ],
       "extended": {
-        "price": 337.85,
-        "changePct": 0.0104,
-        "verified": false,
-        "sessionType": null,
+        "price": 334.8,
+        "changePct": -1.6336,
+        "verified": true,
+        "sessionType": "pre-market",
         "perSource": {
-          "nasdaq": 337.85,
-          "cnbc": 339.98
+          "nasdaq": 334.8,
+          "cnbc": 335
         }
       }
     },
     "MRVL": {
-      "price": 150.42,
-      "change": -3.25,
-      "changePct": -2.1149,
+      "price": 153.92,
+      "change": 0.25,
+      "changePct": 0.1627,
       "prevClose": 153.67,
       "regularSessionDate": "2026-12-02",
       "verified": true,
-      "sourceCount": 2,
+      "sourceCount": 3,
       "assetClass": "equity",
       "perSource": {
-        "cboe": 150.42,
-        "cnbc": 150.4
+        "nasdaq": 153.92,
+        "cboe": 153.92,
+        "cnbc": 153.92
       },
-      "lastUpdated": "2026-12-02T16:36:20Z",
+      "lastUpdated": "2026-12-03T13:04:13Z",
       "verifiedBy": [
+        "nasdaq",
         "cboe",
         "cnbc"
       ],
       "extended": {
-        "price": 150.535,
-        "changePct": 0.0765,
-        "verified": false,
-        "sessionType": null,
+        "price": 151.71,
+        "changePct": -1.4358,
+        "verified": true,
+        "sessionType": "pre-market",
         "perSource": {
-          "nasdaq": 150.535,
-          "cnbc": 144.49
+          "nasdaq": 151.71,
+          "cnbc": 152
         }
       }
     },
     "MU": {
-      "price": 732.105,
-      "change": 0.525,
-      "changePct": 0.0718,
+      "price": 719.51,
+      "change": -12.07,
+      "changePct": -1.6499,
       "prevClose": 731.58,
       "regularSessionDate": "2026-12-02",
-      "verified": false,
-      "sourceCount": 2,
+      "verified": true,
+      "sourceCount": 3,
       "assetClass": "equity",
       "perSource": {
-        "cboe": 732.105,
-        "cnbc": 728.29
+        "nasdaq": 719.51,
+        "cboe": 719.51,
+        "cnbc": 719.51
       },
-      "lastUpdated": "2026-12-02T16:36:20Z",
+      "lastUpdated": "2026-12-03T13:04:13Z",
+      "verifiedBy": [
+        "nasdaq",
+        "cboe",
+        "cnbc"
+      ],
       "extended": {
-        "price": 729.09,
-        "changePct": -0.4118,
+        "price": 719.51,
+        "changePct": 0,
         "verified": false,
-        "sessionType": null,
+        "sessionType": "pre-market",
         "perSource": {
-          "nasdaq": 729.09,
-          "cnbc": 713.53
+          "nasdaq": 719.51,
+          "cnbc": 729.01
         }
       }
     },
     "TSM": {
-      "price": 370.075,
-      "change": -8.245,
-      "changePct": -2.1794,
+      "price": 370.72,
+      "change": -7.6,
+      "changePct": -2.0089,
       "prevClose": 378.32,
       "regularSessionDate": "2026-12-02",
       "verified": true,
-      "sourceCount": 2,
+      "sourceCount": 3,
       "assetClass": "equity",
       "perSource": {
-        "cboe": 370.075,
-        "cnbc": 369.92
+        "nasdaq": 370.72,
+        "cboe": 370.61,
+        "cnbc": 370.61
       },
-      "lastUpdated": "2026-12-02T16:36:20Z",
+      "lastUpdated": "2026-12-03T13:04:13Z",
       "verifiedBy": [
+        "nasdaq",
         "cboe",
         "cnbc"
       ],
       "extended": {
-        "price": 370.4095,
-        "changePct": 0.0904,
-        "verified": false,
-        "sessionType": null,
+        "price": 368.96,
+        "changePct": -0.4748,
+        "verified": true,
+        "sessionType": "pre-market",
         "perSource": {
-          "nasdaq": 370.4095,
-          "cnbc": 373.99
+          "nasdaq": 368.96,
+          "cnbc": 368.9
         }
       }
     },
     "PLTR": {
-      "price": 181.55,
-      "change": 1,
-      "changePct": 0.5539,
+      "price": 183.84,
+      "change": 3.29,
+      "changePct": 1.8222,
       "prevClose": 180.55,
       "regularSessionDate": "2026-12-02",
       "verified": true,
-      "sourceCount": 2,
+      "sourceCount": 3,
       "assetClass": "equity",
       "perSource": {
-        "cboe": 181.55,
-        "cnbc": 181.4
+        "nasdaq": 183.84,
+        "cboe": 183.84,
+        "cnbc": 183.84
       },
-      "lastUpdated": "2026-12-02T16:36:20Z",
+      "lastUpdated": "2026-12-03T13:04:13Z",
       "verifiedBy": [
+        "nasdaq",
         "cboe",
         "cnbc"
       ],
       "extended": {
-        "price": 181.45,
-        "changePct": -0.0551,
-        "verified": false,
-        "sessionType": null,
+        "price": 181,
+        "changePct": -1.5448,
+        "verified": true,
+        "sessionType": "pre-market",
         "perSource": {
-          "nasdaq": 181.45,
-          "cnbc": 180.55
+          "nasdaq": 181,
+          "cnbc": 181
         }
       }
     },
     "TSMU": {
-      "price": 46.4202,
-      "change": -1.8098,
-      "changePct": -3.7524,
-      "prevClose": 48.23,
+      "price": 46.6069,
+      "change": -1.6252,
+      "changePct": -3.3695,
+      "prevClose": 48.2321,
       "regularSessionDate": "2026-12-02",
-      "verified": false,
-      "sourceCount": 2,
+      "verified": true,
+      "sourceCount": 3,
       "assetClass": "equity",
       "perSource": {
-        "cboe": 46.4202,
-        "cnbc": 46.05
+        "nasdaq": 46.6069,
+        "cboe": 46.6069,
+        "cnbc": 46.61
       },
-      "lastUpdated": "2026-12-02T16:36:20Z",
+      "lastUpdated": "2026-12-03T13:04:13Z",
+      "verifiedBy": [
+        "nasdaq",
+        "cboe",
+        "cnbc"
+      ],
       "extended": {
-        "price": 46.045,
-        "changePct": -0.8083,
+        "price": 45.79,
+        "changePct": -1.7527,
         "verified": false,
-        "sessionType": null,
+        "sessionType": "pre-market",
         "perSource": {
-          "nasdaq": 46.045,
-          "cnbc": 46.17
+          "nasdaq": 45.79,
+          "cnbc": 46.35
         }
       }
     },
     "NVDA": {
-      "price": 152.1,
-      "change": -4.57,
-      "changePct": -2.917,
-      "prevClose": 156.67,
+      "price": 151.72,
+      "change": -4.7,
+      "changePct": -3.0047,
+      "prevClose": 156.42,
       "regularSessionDate": "2026-12-02",
-      "verified": false,
-      "sourceCount": 2,
+      "verified": true,
+      "sourceCount": 3,
       "assetClass": "equity",
       "perSource": {
-        "cboe": 152.1,
-        "cnbc": 151.33
+        "nasdaq": 151.72,
+        "cboe": 151.72,
+        "cnbc": 151.72
       },
-      "lastUpdated": "2026-12-02T16:36:20Z",
+      "lastUpdated": "2026-12-03T13:04:13Z",
+      "verifiedBy": [
+        "nasdaq",
+        "cboe",
+        "cnbc"
+      ],
       "extended": {
-        "price": 151.35,
-        "changePct": -0.4931,
-        "verified": false,
-        "sessionType": null,
+        "price": 146.1434,
+        "changePct": -3.6756,
+        "verified": true,
+        "sessionType": "pre-market",
         "perSource": {
-          "nasdaq": 151.35,
-          "cnbc": 153.02
+          "nasdaq": 146.1434,
+          "cnbc": 146.28
         }
       }
     },
     "AMD": {
-      "price": 459.44,
-      "change": -4.26,
-      "changePct": -0.9187,
+      "price": 457.75,
+      "change": -5.95,
+      "changePct": -1.2832,
       "prevClose": 463.7,
       "regularSessionDate": "2026-12-02",
-      "verified": false,
-      "sourceCount": 2,
+      "verified": true,
+      "sourceCount": 3,
       "assetClass": "equity",
       "perSource": {
-        "cboe": 459.44,
-        "cnbc": 456.93
+        "nasdaq": 457.75,
+        "cboe": 457.75,
+        "cnbc": 457.75
       },
-      "lastUpdated": "2026-12-02T16:36:20Z",
+      "lastUpdated": "2026-12-03T13:04:13Z",
+      "verifiedBy": [
+        "nasdaq",
+        "cboe",
+        "cnbc"
+      ],
       "extended": {
-        "price": 457.51,
-        "changePct": -0.4201,
+        "price": 457.75,
+        "changePct": 0,
         "verified": false,
-        "sessionType": null,
+        "sessionType": "pre-market",
         "perSource": {
-          "nasdaq": 457.51,
-          "cnbc": 452.83
+          "nasdaq": 457.75,
+          "cnbc": 455.5
         }
       }
     },
     "ARM": {
-      "price": 175.015,
-      "change": -4.465,
-      "changePct": -2.4877,
+      "price": 173.82,
+      "change": -5.66,
+      "changePct": -3.1536,
       "prevClose": 179.48,
       "regularSessionDate": "2026-12-02",
-      "verified": false,
-      "sourceCount": 2,
+      "verified": true,
+      "sourceCount": 3,
       "assetClass": "equity",
       "perSource": {
-        "cboe": 175.015,
-        "cnbc": 174.44
+        "nasdaq": 173.82,
+        "cboe": 173.82,
+        "cnbc": 173.82
       },
-      "lastUpdated": "2026-12-02T16:36:20Z",
+      "lastUpdated": "2026-12-03T13:04:13Z",
+      "verifiedBy": [
+        "nasdaq",
+        "cboe",
+        "cnbc"
+      ],
       "extended": {
-        "price": 174.83,
-        "changePct": -0.1057,
+        "price": 171.43,
+        "changePct": -1.375,
         "verified": false,
-        "sessionType": null,
+        "sessionType": "pre-market",
         "perSource": {
-          "nasdaq": 174.83,
-          "cnbc": 173.24
+          "nasdaq": 171.43,
+          "cnbc": 171.8
         }
       }
     },
     "AMAT": {
-      "price": 331.45,
-      "change": -14.11,
-      "changePct": -4.0832,
+      "price": 331.23,
+      "change": -14.33,
+      "changePct": -4.1469,
       "prevClose": 345.56,
       "regularSessionDate": "2026-12-02",
       "verified": true,
-      "sourceCount": 2,
+      "sourceCount": 3,
       "assetClass": "equity",
       "perSource": {
-        "cboe": 331.45,
-        "cnbc": 331.58
+        "nasdaq": 331.23,
+        "cboe": 331.23,
+        "cnbc": 331.23
       },
-      "lastUpdated": "2026-12-02T16:36:20Z",
+      "lastUpdated": "2026-12-03T13:04:13Z",
       "verifiedBy": [
+        "nasdaq",
         "cboe",
         "cnbc"
       ],
       "extended": {
-        "price": 332.005,
-        "changePct": 0.1674,
+        "price": 329.6362,
+        "changePct": -0.4812,
         "verified": false,
-        "sessionType": null,
+        "sessionType": "pre-market",
         "perSource": {
-          "nasdaq": 332.005,
-          "cnbc": 339.15
+          "nasdaq": 329.6362,
+          "cnbc": 327.48
         }
       }
     },
     "LRCX": {
-      "price": 199.78,
-      "change": -7.36,
-      "changePct": -3.5532,
-      "prevClose": 207.14,
+      "price": 199.11,
+      "change": -7.7,
+      "changePct": -3.7232,
+      "prevClose": 206.81,
       "regularSessionDate": "2026-12-02",
-      "verified": false,
-      "sourceCount": 2,
+      "verified": true,
+      "sourceCount": 3,
       "assetClass": "equity",
       "perSource": {
-        "cboe": 199.78,
+        "nasdaq": 199.11,
+        "cboe": 199.11,
         "cnbc": 199.11
       },
-      "lastUpdated": "2026-12-02T16:36:20Z",
+      "lastUpdated": "2026-12-03T13:04:13Z",
+      "verifiedBy": [
+        "nasdaq",
+        "cboe",
+        "cnbc"
+      ],
       "extended": {
-        "price": 199.42,
-        "changePct": -0.1802,
-        "verified": false,
-        "sessionType": null,
+        "price": 197.4625,
+        "changePct": -0.8274,
+        "verified": true,
+        "sessionType": "pre-market",
         "perSource": {
-          "nasdaq": 199.42,
-          "cnbc": 200.79
+          "nasdaq": 197.4625,
+          "cnbc": 197.4
         }
       }
     },
     "KLAC": {
-      "price": 148.03,
-      "change": -4.63,
-      "changePct": -3.0329,
+      "price": 146.96,
+      "change": -5.7,
+      "changePct": -3.7338,
       "prevClose": 152.66,
       "regularSessionDate": "2026-12-02",
       "verified": true,
-      "sourceCount": 2,
+      "sourceCount": 3,
       "assetClass": "equity",
       "perSource": {
-        "cboe": 148.03,
-        "cnbc": 147.88
+        "nasdaq": 146.96,
+        "cboe": 146.96,
+        "cnbc": 146.96
       },
-      "lastUpdated": "2026-12-02T16:36:20Z",
+      "lastUpdated": "2026-12-03T13:04:13Z",
       "verifiedBy": [
+        "nasdaq",
         "cboe",
         "cnbc"
       ],
       "extended": {
-        "price": 148.115,
-        "changePct": 0.0574,
+        "price": 144.47,
+        "changePct": -1.6943,
         "verified": false,
-        "sessionType": null,
+        "sessionType": "pre-market",
         "perSource": {
-          "nasdaq": 148.115,
-          "cnbc": 150.99
+          "nasdaq": 144.47,
+          "cnbc": 144.01
         }
       }
     },
     "MSFT": {
-      "price": 471.88,
-      "change": -3.58,
-      "changePct": -0.753,
+      "price": 476.54,
+      "change": 1.08,
+      "changePct": 0.2271,
       "prevClose": 475.46,
       "regularSessionDate": "2026-12-02",
-      "verified": false,
-      "sourceCount": 2,
+      "verified": true,
+      "sourceCount": 3,
       "assetClass": "equity",
       "perSource": {
-        "cboe": 471.88,
-        "cnbc": 470.82
+        "nasdaq": 466.11,
+        "cboe": 476.54,
+        "cnbc": 476.54
       },
-      "lastUpdated": "2026-12-02T16:36:20Z",
+      "lastUpdated": "2026-12-03T13:04:13Z",
+      "verifiedBy": [
+        "cboe",
+        "cnbc"
+      ],
+      "outlierSources": [
+        "nasdaq"
+      ],
       "extended": {
-        "price": 470.91,
-        "changePct": -0.2056,
-        "verified": false,
-        "sessionType": null,
+        "price": 465.6922,
+        "changePct": -2.2764,
+        "verified": true,
+        "sessionType": "pre-market",
         "perSource": {
-          "nasdaq": 470.91,
-          "cnbc": 476.18
+          "nasdaq": 465.6922,
+          "cnbc": 465.79
         }
       }
     },
     "META": {
-      "price": 641.68,
-      "change": -6.29,
-      "changePct": -0.9707,
+      "price": 646.3,
+      "change": -1.67,
+      "changePct": -0.2577,
       "prevClose": 647.97,
       "regularSessionDate": "2026-12-02",
       "verified": true,
-      "sourceCount": 2,
+      "sourceCount": 3,
       "assetClass": "equity",
       "perSource": {
-        "cboe": 641.68,
-        "cnbc": 642.28
+        "nasdaq": 646.3,
+        "cboe": 646.3,
+        "cnbc": 646.3
       },
-      "lastUpdated": "2026-12-02T16:36:20Z",
+      "lastUpdated": "2026-12-03T13:04:13Z",
       "verifiedBy": [
+        "nasdaq",
         "cboe",
         "cnbc"
       ],
       "extended": {
-        "price": 642.355,
-        "changePct": 0.1052,
+        "price": 646.3,
+        "changePct": 0,
         "verified": false,
-        "sessionType": null,
+        "sessionType": "pre-market",
         "perSource": {
-          "nasdaq": 642.355,
-          "cnbc": 651.51
+          "nasdaq": 646.3,
+          "cnbc": 631.66
         }
       }
     },
     "TSLA": {
-      "price": 422.71,
-      "change": -1.75,
-      "changePct": -0.4123,
+      "price": 424.59,
+      "change": 0.13,
+      "changePct": 0.0306,
       "prevClose": 424.46,
       "regularSessionDate": "2026-12-02",
       "verified": true,
-      "sourceCount": 2,
+      "sourceCount": 3,
       "assetClass": "equity",
       "perSource": {
-        "cboe": 422.71,
-        "cnbc": 422.67
+        "nasdaq": 424.59,
+        "cboe": 424.59,
+        "cnbc": 424.59
       },
-      "lastUpdated": "2026-12-02T16:36:20Z",
+      "lastUpdated": "2026-12-03T13:04:13Z",
       "verifiedBy": [
+        "nasdaq",
         "cboe",
         "cnbc"
       ],
       "extended": {
-        "price": 422.9299,
-        "changePct": 0.052,
-        "verified": false,
-        "sessionType": null,
+        "price": 417.6437,
+        "changePct": -1.636,
+        "verified": true,
+        "sessionType": "pre-market",
         "perSource": {
-          "nasdaq": 422.9299,
-          "cnbc": 420.3
+          "nasdaq": 417.6437,
+          "cnbc": 417.84
         }
       }
     },
     "ORCL": {
-      "price": 107.085,
-      "change": -2.145,
-      "changePct": -1.9637,
+      "price": 107.18,
+      "change": -2.05,
+      "changePct": -1.8768,
       "prevClose": 109.23,
       "regularSessionDate": "2026-12-02",
-      "verified": false,
-      "sourceCount": 2,
-      "assetClass": "equity",
-      "perSource": {
-        "cboe": 107.085,
-        "cnbc": 106.58
-      },
-      "lastUpdated": "2026-12-02T16:36:20Z",
-      "extended": {
-        "price": 106.695,
-        "changePct": -0.3642,
-        "verified": false,
-        "sessionType": null,
-        "perSource": {
-          "nasdaq": 106.695,
-          "cnbc": 107.5
-        }
-      }
-    },
-    "SNOW": {
-      "price": 295.565,
-      "change": -4.155,
-      "changePct": -1.3863,
-      "prevClose": 299.72,
-      "regularSessionDate": "2026-12-02",
-      "verified": false,
-      "sourceCount": 2,
-      "assetClass": "equity",
-      "perSource": {
-        "cboe": 295.565,
-        "cnbc": 293.87
-      },
-      "lastUpdated": "2026-12-02T16:36:20Z",
-      "extended": {
-        "price": 294.03,
-        "changePct": -0.5193,
-        "verified": false,
-        "sessionType": null,
-        "perSource": {
-          "nasdaq": 294.03,
-          "cnbc": 296
-        }
-      }
-    },
-    "CRWD": {
-      "price": 229.35,
-      "change": -3.62,
-      "changePct": -1.5538,
-      "prevClose": 232.97,
-      "regularSessionDate": "2026-12-02",
-      "verified": false,
-      "sourceCount": 2,
-      "assetClass": "equity",
-      "perSource": {
-        "cboe": 229.35,
-        "cnbc": 228.15
-      },
-      "lastUpdated": "2026-12-02T16:36:20Z",
-      "extended": {
-        "price": 228.33,
-        "changePct": -0.4447,
-        "verified": true,
-        "sessionType": null,
-        "perSource": {
-          "nasdaq": 228.33,
-          "cnbc": 228.02
-        }
-      }
-    },
-    "INTC": {
-      "price": 59.6437,
-      "change": -2.8963,
-      "changePct": -4.6311,
-      "prevClose": 62.54,
-      "regularSessionDate": "2026-12-02",
       "verified": true,
-      "sourceCount": 2,
+      "sourceCount": 3,
       "assetClass": "equity",
       "perSource": {
-        "cboe": 59.6437,
-        "cnbc": 59.62
+        "nasdaq": 107.18,
+        "cboe": 107.19,
+        "cnbc": 107.19
       },
-      "lastUpdated": "2026-12-02T16:36:20Z",
+      "lastUpdated": "2026-12-03T13:04:13Z",
       "verifiedBy": [
+        "nasdaq",
         "cboe",
         "cnbc"
       ],
       "extended": {
-        "price": 59.635,
-        "changePct": -0.0146,
-        "verified": false,
-        "sessionType": null,
+        "price": 105,
+        "changePct": -2.034,
+        "verified": true,
+        "sessionType": "pre-market",
         "perSource": {
-          "nasdaq": 59.635,
-          "cnbc": 60.96
+          "nasdaq": 105,
+          "cnbc": 105.01
+        }
+      }
+    },
+    "SNOW": {
+      "price": 298.63,
+      "change": -1.09,
+      "changePct": -0.3637,
+      "prevClose": 299.72,
+      "regularSessionDate": "2026-12-02",
+      "verified": true,
+      "sourceCount": 3,
+      "assetClass": "equity",
+      "perSource": {
+        "nasdaq": 298.63,
+        "cboe": 298.75,
+        "cnbc": 298.75
+      },
+      "lastUpdated": "2026-12-03T13:04:13Z",
+      "verifiedBy": [
+        "nasdaq",
+        "cboe",
+        "cnbc"
+      ],
+      "extended": {
+        "price": 311.8698,
+        "changePct": 4.4335,
+        "verified": true,
+        "sessionType": "pre-market",
+        "perSource": {
+          "nasdaq": 311.8698,
+          "cnbc": 311.94
+        }
+      }
+    },
+    "CRWD": {
+      "price": 239.25,
+      "change": 6.28,
+      "changePct": 2.6956,
+      "prevClose": 232.97,
+      "regularSessionDate": "2026-12-02",
+      "verified": true,
+      "sourceCount": 3,
+      "assetClass": "equity",
+      "perSource": {
+        "nasdaq": 239.25,
+        "cboe": 239.25,
+        "cnbc": 239.25
+      },
+      "lastUpdated": "2026-12-03T13:04:13Z",
+      "verifiedBy": [
+        "nasdaq",
+        "cboe",
+        "cnbc"
+      ],
+      "extended": {
+        "price": 261,
+        "changePct": 9.0909,
+        "verified": true,
+        "sessionType": "pre-market",
+        "perSource": {
+          "nasdaq": 261,
+          "cnbc": 260.97
+        }
+      }
+    },
+    "INTC": {
+      "price": 60.5,
+      "change": -2.04,
+      "changePct": -3.2619,
+      "prevClose": 62.54,
+      "regularSessionDate": "2026-12-02",
+      "verified": true,
+      "sourceCount": 3,
+      "assetClass": "equity",
+      "perSource": {
+        "nasdaq": 60.5,
+        "cboe": 60.5,
+        "cnbc": 60.5
+      },
+      "lastUpdated": "2026-12-03T13:04:13Z",
+      "verifiedBy": [
+        "nasdaq",
+        "cboe",
+        "cnbc"
+      ],
+      "extended": {
+        "price": 59.7105,
+        "changePct": -1.305,
+        "verified": true,
+        "sessionType": "pre-market",
+        "perSource": {
+          "nasdaq": 59.7105,
+          "cnbc": 59.77
         }
       }
     },
     "SPX": {
-      "price": 7407.79,
-      "change": 3.59,
-      "changePct": 0.0485,
-      "prevClose": 7404.2,
+      "price": 7401.26,
+      "change": -2.9402,
+      "changePct": -0.0397,
+      "prevClose": 7404.2002,
       "regularSessionDate": "2026-12-02",
       "verified": true,
       "sourceCount": 2,
       "assetClass": "index",
       "perSource": {
-        "cboe": 7407.79,
-        "cnbc": 7402.25
+        "cboe": 7401.26,
+        "cnbc": 7401.26
       },
-      "lastUpdated": "2026-12-02T16:36:20Z",
+      "lastUpdated": "2026-12-03T13:04:13Z",
       "verifiedBy": [
         "cboe",
         "cnbc"
       ]
     },
     "NDX": {
-      "price": 27361.8496,
-      "change": -161.9504,
-      "changePct": -0.5884,
+      "price": 27367.5547,
+      "change": -156.2453,
+      "changePct": -0.5677,
       "prevClose": 27523.8,
       "regularSessionDate": "2026-12-02",
       "verified": true,
       "sourceCount": 2,
       "assetClass": "index",
       "perSource": {
-        "cboe": 27361.8496,
-        "cnbc": 27316.008
+        "cboe": 27367.5547,
+        "cnbc": 27367.556
       },
-      "lastUpdated": "2026-12-02T16:36:20Z",
+      "lastUpdated": "2026-12-03T13:04:13Z",
       "verifiedBy": [
         "cboe",
         "cnbc"
       ]
     },
     "SOXL": {
-      "price": 42.2395,
-      "change": -3.4305,
-      "changePct": -7.5115,
+      "price": 42.11,
+      "change": -3.56,
+      "changePct": -7.7951,
       "prevClose": 45.67,
       "regularSessionDate": "2026-12-02",
-      "verified": false,
-      "sourceCount": 2,
+      "verified": true,
+      "sourceCount": 3,
       "assetClass": "equity",
       "perSource": {
-        "cboe": 42.2395,
-        "cnbc": 41.92
+        "nasdaq": 42.11,
+        "cboe": 42.1,
+        "cnbc": 42.1
       },
-      "lastUpdated": "2026-12-02T16:36:20Z",
-      "extended": {
-        "price": 41.992,
-        "changePct": -0.5859,
-        "verified": false,
-        "sessionType": null,
-        "perSource": {
-          "nasdaq": 41.992,
-          "cnbc": 42.65
-        }
-      }
-    },
-    "VIX": {
-      "price": 18.77,
-      "change": -0.49,
-      "changePct": -2.5441,
-      "prevClose": 19.26,
-      "regularSessionDate": "2026-12-02",
-      "verified": true,
-      "sourceCount": 2,
-      "assetClass": "index",
-      "perSource": {
-        "cboe": 18.77,
-        "cnbc": 18.83
-      },
-      "lastUpdated": "2026-12-02T16:36:20Z",
+      "lastUpdated": "2026-12-03T13:04:13Z",
       "verifiedBy": [
-        "cboe",
-        "cnbc"
-      ]
-    },
-    "US10Y": {
-      "price": 5.068,
-      "change": 0.14,
-      "changePct": 2.8409,
-      "prevClose": 4.928,
-      "regularSessionDate": "2026-12-02",
-      "verified": true,
-      "sourceCount": 2,
-      "assetClass": "index",
-      "perSource": {
-        "cboe": 5.068,
-        "cnbc": 5.068
-      },
-      "lastUpdated": "2026-12-02T16:36:20Z",
-      "verifiedBy": [
-        "cboe",
-        "cnbc"
-      ]
-    },
-    "DXY": {
-      "price": 104.794,
-      "change": 0.073,
-      "changePct": 0.0697,
-      "prevClose": 104.721,
-      "regularSessionDate": "2026-12-02",
-      "verified": false,
-      "sourceCount": 1,
-      "assetClass": "index",
-      "perSource": {
-        "cnbc": 104.794
-      },
-      "lastUpdated": "2026-12-02T16:36:20Z"
-    },
-    "PANW": {
-      "price": 395.2106,
-      "change": -2.3594,
-      "changePct": -0.5935,
-      "prevClose": 397.57,
-      "regularSessionDate": "2026-12-02",
-      "verified": true,
-      "sourceCount": 2,
-      "assetClass": "equity",
-      "perSource": {
-        "cboe": 395.2106,
-        "cnbc": 394.49
-      },
-      "lastUpdated": "2026-12-02T16:36:20Z",
-      "verifiedBy": [
+        "nasdaq",
         "cboe",
         "cnbc"
       ],
       "extended": {
-        "price": 394.79,
-        "changePct": -0.1064,
+        "price": 40.807,
+        "changePct": -3.0943,
         "verified": false,
-        "sessionType": null,
+        "sessionType": "pre-market",
         "perSource": {
-          "nasdaq": 394.79,
-          "cnbc": 391.59
+          "nasdaq": 40.807,
+          "cnbc": 40.89
+        }
+      }
+    },
+    "VIX": {
+      "price": 18.38,
+      "change": 3.38,
+      "changePct": 22.5333,
+      "prevClose": 15,
+      "regularSessionDate": "2026-12-02",
+      "verified": false,
+      "sourceCount": 2,
+      "assetClass": "index",
+      "perSource": {
+        "cboe": 18.38,
+        "cnbc": 21.41
+      },
+      "lastUpdated": "2026-12-03T13:04:13Z"
+    },
+    "US10Y": {
+      "price": 5.076,
+      "change": 0,
+      "changePct": 0,
+      "prevClose": 5.076,
+      "regularSessionDate": "2026-12-03",
+      "verified": false,
+      "sourceCount": 2,
+      "assetClass": "index",
+      "perSource": {
+        "cboe": 5.076,
+        "cnbc": 5.02
+      },
+      "lastUpdated": "2026-12-03T13:04:13Z"
+    },
+    "DXY": {
+      "price": 104.903,
+      "change": 0.067,
+      "changePct": 0.0639,
+      "prevClose": 104.836,
+      "regularSessionDate": "2026-12-03",
+      "verified": false,
+      "sourceCount": 1,
+      "assetClass": "index",
+      "perSource": {
+        "cnbc": 104.903
+      },
+      "lastUpdated": "2026-12-03T13:04:13Z"
+    },
+    "PANW": {
+      "price": 404.58,
+      "change": 7.01,
+      "changePct": 1.7632,
+      "prevClose": 397.57,
+      "regularSessionDate": "2026-12-02",
+      "verified": true,
+      "sourceCount": 3,
+      "assetClass": "equity",
+      "perSource": {
+        "nasdaq": 404.58,
+        "cboe": 404.58,
+        "cnbc": 404.58
+      },
+      "lastUpdated": "2026-12-03T13:04:13Z",
+      "verifiedBy": [
+        "nasdaq",
+        "cboe",
+        "cnbc"
+      ],
+      "extended": {
+        "price": 449,
+        "changePct": 10.9793,
+        "verified": true,
+        "sessionType": "pre-market",
+        "perSource": {
+          "nasdaq": 449,
+          "cnbc": 449.46
         }
       }
     },
     "SNDK": {
-      "price": 87.77,
-      "change": -6.1,
-      "changePct": -6.4983,
+      "price": 90.07,
+      "change": -3.8,
+      "changePct": -4.0482,
       "prevClose": 93.87,
       "regularSessionDate": "2026-12-02",
-      "verified": false,
-      "sourceCount": 2,
+      "verified": true,
+      "sourceCount": 3,
       "assetClass": "equity",
       "perSource": {
-        "cboe": 87.77,
-        "cnbc": 87.22
+        "nasdaq": 90.07,
+        "cboe": 90.07,
+        "cnbc": 90.07
       },
-      "lastUpdated": "2026-12-02T16:36:20Z",
+      "lastUpdated": "2026-12-03T13:04:13Z",
+      "verifiedBy": [
+        "nasdaq",
+        "cboe",
+        "cnbc"
+      ],
       "extended": {
-        "price": 87.23,
-        "changePct": -0.6152,
-        "verified": false,
-        "sessionType": null,
+        "price": 90.8531,
+        "changePct": 0.8694,
+        "verified": true,
+        "sessionType": "pre-market",
         "perSource": {
-          "nasdaq": 87.23,
-          "cnbc": 88.99
+          "nasdaq": 90.8531,
+          "cnbc": 90.92
         }
       }
     }
