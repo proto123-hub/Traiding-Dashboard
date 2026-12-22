@@ -1,7 +1,7 @@
 {
   "note": "Owned by refresher agent + GitHub Actions data-refresh workflow (scripts/scrape-fundamentals.mjs). Supersedes the prior validator/WebSearch-synthesis phase — see data/README.md for the ownership history. trailingPE = CNBC's reported TTM PE (falls back to stockanalysis.com, then a SEC-XBRL-computed figure anchored to the verified close in data/price-quotes.json). trailingVerified = TTM diluted EPS agreement (CNBC vs SEC-XBRL, and stockanalysis when it exposes EPS) within tolerance.trailingEps — see tolerance.trailingPE for the wider raw-PE fallback comparison used only when no source exposes a separate EPS figure. forwardPE/forwardPEBasis = the NTM-basis consensus figure when available (CNBC feps, falls back to stockanalysis, then the nearest NASDAQ FY-basis estimate — see forwardPEBasisNote when that fallback fires). forwardPEByBasis carries every basis independently, each verified only against another source on the SAME basis — forward P/Es on different bases are NEVER cross-verified or averaged (see reports/designs/2026-08-18-fundamentals-scraper.md §2). verified (top-level, back-compat) is UNCHANGED semantics: true only if BOTH trailingVerified AND forwardVerified pass — expect this to be rare under basis-aware forward verification; trailingVerified is the more informative signal going forward. ETFs get notApplicable plus real expenseRatio/aum/etfBeta from NASDAQ's ETF summary.",
-  "updated": "2026-12-19T00:11:11Z",
-  "asOfDate": "2026-12-19",
+  "updated": "2026-12-22T02:37:07Z",
+  "asOfDate": "2026-12-22",
   "agent": "refresher",
   "sources": [
     "cnbc",
@@ -16,13 +16,13 @@
   },
   "fundamentals": {
     "GOOGL": {
-      "updated": "2026-12-19",
+      "updated": "2026-12-22",
       "agent": "refresher",
-      "asOf": "2026-12-19",
-      "trailingPE": 14.7481,
+      "asOf": "2026-12-22",
+      "trailingPE": 15.1486,
       "eps": 19.1543,
       "trailingVerified": true,
-      "forwardPE": 20.5792,
+      "forwardPE": 21.1379,
       "forwardPEBasis": "NTM",
       "forwardEps": 13.727,
       "forwardVerified": false,
@@ -31,14 +31,14 @@
       "notApplicable": false,
       "perSource": {
         "cnbc": {
-          "trailingPE": 14.7481,
+          "trailingPE": 15.1486,
           "eps": 19.1543,
-          "forwardPE": 20.5792,
+          "forwardPE": 21.1379,
           "forwardPEBasis": "NTM",
           "forwardEps": 13.727
         },
         "sec-xbrl": {
-          "trailingPE": 14.74,
+          "trailingPE": 15.14,
           "epsUsed": 19.16,
           "quartersUsed": [
             "2026-09-30",
@@ -49,31 +49,31 @@
           "derivedQuarters": [
             "2025-12-31"
           ],
-          "anchorPrice": 282.49,
+          "anchorPrice": 290.16,
           "anchorVerified": true,
           "anchorSource": "data/price-quotes.json"
         }
       },
       "forwardPEByBasis": {
         "NTM": {
-          "value": 20.5792,
+          "value": 21.1379,
           "verified": false,
           "sourceCount": 1,
           "perSource": {
-            "cnbc": 20.5792
+            "cnbc": 21.1379
           },
           "deltaPct": null
         }
       }
     },
     "CLS": {
-      "updated": "2026-12-19",
+      "updated": "2026-12-22",
       "agent": "refresher",
-      "asOf": "2026-12-19",
-      "trailingPE": 23.0611,
+      "asOf": "2026-12-22",
+      "trailingPE": 23.0214,
       "eps": 10.5719,
       "trailingVerified": true,
-      "forwardPE": 13.3435,
+      "forwardPE": 13.3206,
       "forwardPEBasis": "NTM",
       "forwardEps": 18.271,
       "forwardVerified": false,
@@ -82,14 +82,14 @@
       "notApplicable": false,
       "perSource": {
         "cnbc": {
-          "trailingPE": 23.0611,
+          "trailingPE": 23.0214,
           "eps": 10.5719,
-          "forwardPE": 13.3435,
+          "forwardPE": 13.3206,
           "forwardPEBasis": "NTM",
           "forwardEps": 18.271
         },
         "sec-xbrl": {
-          "trailingPE": 23.11,
+          "trailingPE": 23.07,
           "epsUsed": 10.55,
           "quartersUsed": [
             "2026-09-30",
@@ -100,31 +100,31 @@
           "derivedQuarters": [
             "2025-12-31"
           ],
-          "anchorPrice": 243.8,
+          "anchorPrice": 243.38,
           "anchorVerified": true,
           "anchorSource": "data/price-quotes.json"
         }
       },
       "forwardPEByBasis": {
         "NTM": {
-          "value": 13.3435,
+          "value": 13.3206,
           "verified": false,
           "sourceCount": 1,
           "perSource": {
-            "cnbc": 13.3435
+            "cnbc": 13.3206
           },
           "deltaPct": null
         }
       }
     },
     "AVGO": {
-      "updated": "2026-12-19",
+      "updated": "2026-12-22",
       "agent": "refresher",
-      "asOf": "2026-12-19",
-      "trailingPE": 41.9938,
+      "asOf": "2026-12-22",
+      "trailingPE": 42.9323,
       "eps": 9.3121,
       "trailingVerified": true,
-      "forwardPE": 19.8543,
+      "forwardPE": 20.298,
       "forwardPEBasis": "NTM",
       "forwardEps": 19.696,
       "forwardVerified": false,
@@ -133,14 +133,14 @@
       "notApplicable": false,
       "perSource": {
         "cnbc": {
-          "trailingPE": 41.9938,
+          "trailingPE": 42.9323,
           "eps": 9.3121,
-          "forwardPE": 19.8543,
+          "forwardPE": 20.298,
           "forwardPEBasis": "NTM",
           "forwardEps": 19.696
         },
         "sec-xbrl": {
-          "trailingPE": 42,
+          "trailingPE": 42.94,
           "epsUsed": 9.31,
           "quartersUsed": [
             "2026-11-01",
@@ -151,31 +151,31 @@
           "derivedQuarters": [
             "2026-11-01"
           ],
-          "anchorPrice": 391.05,
+          "anchorPrice": 399.79,
           "anchorVerified": true,
           "anchorSource": "data/price-quotes.json"
         }
       },
       "forwardPEByBasis": {
         "NTM": {
-          "value": 19.8543,
+          "value": 20.298,
           "verified": false,
           "sourceCount": 1,
           "perSource": {
-            "cnbc": 19.8543
+            "cnbc": 20.298
           },
           "deltaPct": null
         }
       }
     },
     "MRVL": {
-      "updated": "2026-12-19",
+      "updated": "2026-12-22",
       "agent": "refresher",
-      "asOf": "2026-12-19",
-      "trailingPE": 110.872,
+      "asOf": "2026-12-22",
+      "trailingPE": 110.6822,
       "eps": 1.5802,
       "trailingVerified": true,
-      "forwardPE": 23.5579,
+      "forwardPE": 23.5175,
       "forwardPEBasis": "NTM",
       "forwardEps": 7.437,
       "forwardVerified": false,
@@ -184,14 +184,14 @@
       "notApplicable": false,
       "perSource": {
         "cnbc": {
-          "trailingPE": 110.872,
+          "trailingPE": 110.6822,
           "eps": 1.5802,
-          "forwardPE": 23.5579,
+          "forwardPE": 23.5175,
           "forwardPEBasis": "NTM",
           "forwardEps": 7.437
         },
         "sec-xbrl": {
-          "trailingPE": 111.59,
+          "trailingPE": 111.4,
           "epsUsed": 1.57,
           "quartersUsed": [
             "2026-10-31",
@@ -202,47 +202,47 @@
           "derivedQuarters": [
             "2026-01-31"
           ],
-          "anchorPrice": 175.2,
+          "anchorPrice": 174.9,
           "anchorVerified": true,
           "anchorSource": "data/price-quotes.json"
         }
       },
       "forwardPEByBasis": {
         "NTM": {
-          "value": 23.5579,
+          "value": 23.5175,
           "verified": false,
           "sourceCount": 1,
           "perSource": {
-            "cnbc": 23.5579
+            "cnbc": 23.5175
           },
           "deltaPct": null
         }
       }
     },
     "MU": {
-      "updated": "2026-12-19",
+      "updated": "2026-12-22",
       "agent": "refresher",
-      "asOf": "2026-12-19",
-      "trailingPE": 7.2756,
+      "asOf": "2026-12-22",
+      "trailingPE": 7.2182,
       "eps": 110.8315,
       "trailingVerified": true,
-      "forwardPE": 4.2604,
+      "forwardPE": 4.1609,
       "forwardPEBasis": "NTM",
-      "forwardEps": 189.272,
+      "forwardEps": 192.267,
       "forwardVerified": false,
       "verified": false,
       "sourceCount": 2,
       "notApplicable": false,
       "perSource": {
         "cnbc": {
-          "trailingPE": 7.2756,
+          "trailingPE": 7.2182,
           "eps": 110.8315,
-          "forwardPE": 4.2604,
+          "forwardPE": 4.1609,
           "forwardPEBasis": "NTM",
-          "forwardEps": 189.272
+          "forwardEps": 192.267
         },
         "sec-xbrl": {
-          "trailingPE": 7.27,
+          "trailingPE": 7.21,
           "epsUsed": 110.92,
           "quartersUsed": [
             "2026-12-03",
@@ -253,31 +253,31 @@
           "derivedQuarters": [
             "2026-09-03"
           ],
-          "anchorPrice": 806.37,
+          "anchorPrice": 800,
           "anchorVerified": true,
           "anchorSource": "data/price-quotes.json"
         }
       },
       "forwardPEByBasis": {
         "NTM": {
-          "value": 4.2604,
+          "value": 4.1609,
           "verified": false,
           "sourceCount": 1,
           "perSource": {
-            "cnbc": 4.2604
+            "cnbc": 4.1609
           },
           "deltaPct": null
         }
       }
     },
     "TSM": {
-      "updated": "2026-12-19",
+      "updated": "2026-12-22",
       "agent": "refresher",
-      "asOf": "2026-12-19",
-      "trailingPE": 23.0321,
+      "asOf": "2026-12-22",
+      "trailingPE": 23.2254,
       "eps": 15.4159,
       "trailingVerified": false,
-      "forwardPE": 15.9041,
+      "forwardPE": 16.0376,
       "forwardPEBasis": "NTM",
       "forwardEps": 22.325,
       "forwardVerified": false,
@@ -286,20 +286,20 @@
       "notApplicable": false,
       "perSource": {
         "cnbc": {
-          "trailingPE": 23.0321,
+          "trailingPE": 23.2254,
           "eps": 15.4159,
-          "forwardPE": 15.9041,
+          "forwardPE": 16.0376,
           "forwardPEBasis": "NTM",
           "forwardEps": 22.325
         }
       },
       "forwardPEByBasis": {
         "NTM": {
-          "value": 15.9041,
+          "value": 16.0376,
           "verified": false,
           "sourceCount": 1,
           "perSource": {
-            "cnbc": 15.9041
+            "cnbc": 16.0376
           },
           "deltaPct": null
         }
@@ -307,13 +307,13 @@
       "note": "TSM is a Taiwan 20-F foreign private issuer — SEC XBRL companyconcept has no quarterly EarningsPerShareDiluted facts (annual-only reporting); sec-xbrl leg not attempted for this reason, not a fetch failure."
     },
     "PLTR": {
-      "updated": "2026-12-19",
+      "updated": "2026-12-22",
       "agent": "refresher",
-      "asOf": "2026-12-19",
-      "trailingPE": 143.1595,
+      "asOf": "2026-12-22",
+      "trailingPE": 145.1079,
       "eps": 1.4268,
       "trailingVerified": true,
-      "forwardPE": 89.041,
+      "forwardPE": 90.2528,
       "forwardPEBasis": "NTM",
       "forwardEps": 2.294,
       "forwardVerified": false,
@@ -322,14 +322,14 @@
       "notApplicable": false,
       "perSource": {
         "cnbc": {
-          "trailingPE": 143.1595,
+          "trailingPE": 145.1079,
           "eps": 1.4268,
-          "forwardPE": 89.041,
+          "forwardPE": 90.2528,
           "forwardPEBasis": "NTM",
           "forwardEps": 2.294
         },
         "sec-xbrl": {
-          "trailingPE": 142.84,
+          "trailingPE": 144.78,
           "epsUsed": 1.43,
           "quartersUsed": [
             "2026-09-30",
@@ -340,31 +340,31 @@
           "derivedQuarters": [
             "2025-12-31"
           ],
-          "anchorPrice": 204.26,
+          "anchorPrice": 207.04,
           "anchorVerified": true,
           "anchorSource": "data/price-quotes.json"
         }
       },
       "forwardPEByBasis": {
         "NTM": {
-          "value": 89.041,
+          "value": 90.2528,
           "verified": false,
           "sourceCount": 1,
           "perSource": {
-            "cnbc": 89.041
+            "cnbc": 90.2528
           },
           "deltaPct": null
         }
       }
     },
     "NVDA": {
-      "updated": "2026-12-19",
+      "updated": "2026-12-22",
       "agent": "refresher",
-      "asOf": "2026-12-19",
-      "trailingPE": 15.1739,
+      "asOf": "2026-12-22",
+      "trailingPE": 15.1975,
       "eps": 9.3068,
       "trailingVerified": true,
-      "forwardPE": 9.7771,
+      "forwardPE": 9.7923,
       "forwardPEBasis": "NTM",
       "forwardEps": 14.444,
       "forwardVerified": false,
@@ -373,14 +373,14 @@
       "notApplicable": false,
       "perSource": {
         "cnbc": {
-          "trailingPE": 15.1739,
+          "trailingPE": 15.1975,
           "eps": 9.3068,
-          "forwardPE": 9.7771,
+          "forwardPE": 9.7923,
           "forwardPEBasis": "NTM",
           "forwardEps": 14.444
         },
         "sec-xbrl": {
-          "trailingPE": 15.17,
+          "trailingPE": 15.19,
           "epsUsed": 9.31,
           "quartersUsed": [
             "2026-10-25",
@@ -391,31 +391,31 @@
           "derivedQuarters": [
             "2026-01-25"
           ],
-          "anchorPrice": 141.22,
+          "anchorPrice": 141.44,
           "anchorVerified": true,
           "anchorSource": "data/price-quotes.json"
         }
       },
       "forwardPEByBasis": {
         "NTM": {
-          "value": 9.7771,
+          "value": 9.7923,
           "verified": false,
           "sourceCount": 1,
           "perSource": {
-            "cnbc": 9.7771
+            "cnbc": 9.7923
           },
           "deltaPct": null
         }
       }
     },
     "AMD": {
-      "updated": "2026-12-19",
+      "updated": "2026-12-22",
       "agent": "refresher",
-      "asOf": "2026-12-19",
-      "trailingPE": 109.9171,
+      "asOf": "2026-12-22",
+      "trailingPE": 108.2238,
       "eps": 4.6657,
       "trailingVerified": false,
-      "forwardPE": 34.1188,
+      "forwardPE": 33.5932,
       "forwardPEBasis": "NTM",
       "forwardEps": 15.031,
       "forwardVerified": false,
@@ -424,14 +424,14 @@
       "notApplicable": false,
       "perSource": {
         "cnbc": {
-          "trailingPE": 109.9171,
+          "trailingPE": 108.2238,
           "eps": 4.6657,
-          "forwardPE": 34.1188,
+          "forwardPE": 33.5932,
           "forwardPEBasis": "NTM",
           "forwardEps": 15.031
         },
         "sec-xbrl": {
-          "trailingPE": 111.49,
+          "trailingPE": 109.77,
           "epsUsed": 4.6,
           "quartersUsed": [
             "2026-09-26",
@@ -442,31 +442,31 @@
           "derivedQuarters": [
             "2025-12-27"
           ],
-          "anchorPrice": 512.84,
+          "anchorPrice": 504.94,
           "anchorVerified": true,
           "anchorSource": "data/price-quotes.json"
         }
       },
       "forwardPEByBasis": {
         "NTM": {
-          "value": 34.1188,
+          "value": 33.5932,
           "verified": false,
           "sourceCount": 1,
           "perSource": {
-            "cnbc": 34.1188
+            "cnbc": 33.5932
           },
           "deltaPct": null
         }
       }
     },
     "ARM": {
-      "updated": "2026-12-19",
+      "updated": "2026-12-22",
       "agent": "refresher",
-      "asOf": "2026-12-19",
-      "trailingPE": 223.7566,
+      "asOf": "2026-12-22",
+      "trailingPE": 225.9913,
       "eps": 0.8726,
       "trailingVerified": true,
-      "forwardPE": 75.7076,
+      "forwardPE": 76.4637,
       "forwardPEBasis": "NTM",
       "forwardEps": 2.579,
       "forwardVerified": false,
@@ -475,14 +475,14 @@
       "notApplicable": false,
       "perSource": {
         "cnbc": {
-          "trailingPE": 223.7566,
+          "trailingPE": 225.9913,
           "eps": 0.8726,
-          "forwardPE": 75.7076,
+          "forwardPE": 76.4637,
           "forwardPEBasis": "NTM",
           "forwardEps": 2.579
         },
         "sec-xbrl": {
-          "trailingPE": 221.88,
+          "trailingPE": 224.09,
           "epsUsed": 0.88,
           "quartersUsed": [
             "2026-09-30",
@@ -493,47 +493,47 @@
           "derivedQuarters": [
             "2026-03-31"
           ],
-          "anchorPrice": 195.25,
+          "anchorPrice": 197.2,
           "anchorVerified": true,
           "anchorSource": "data/price-quotes.json"
         }
       },
       "forwardPEByBasis": {
         "NTM": {
-          "value": 75.7076,
+          "value": 76.4637,
           "verified": false,
           "sourceCount": 1,
           "perSource": {
-            "cnbc": 75.7076
+            "cnbc": 76.4637
           },
           "deltaPct": null
         }
       }
     },
     "AMAT": {
-      "updated": "2026-12-19",
+      "updated": "2026-12-22",
       "agent": "refresher",
-      "asOf": "2026-12-19",
-      "trailingPE": 26.0074,
+      "asOf": "2026-12-22",
+      "trailingPE": 25.1747,
       "eps": 12.6218,
       "trailingVerified": true,
-      "forwardPE": 16.9041,
+      "forwardPE": 16.3865,
       "forwardPEBasis": "NTM",
-      "forwardEps": 19.419,
+      "forwardEps": 19.391,
       "forwardVerified": false,
       "verified": false,
       "sourceCount": 2,
       "notApplicable": false,
       "perSource": {
         "cnbc": {
-          "trailingPE": 26.0074,
+          "trailingPE": 25.1747,
           "eps": 12.6218,
-          "forwardPE": 16.9041,
+          "forwardPE": 16.3865,
           "forwardPEBasis": "NTM",
-          "forwardEps": 19.419
+          "forwardEps": 19.391
         },
         "sec-xbrl": {
-          "trailingPE": 26.01,
+          "trailingPE": 25.18,
           "epsUsed": 12.62,
           "quartersUsed": [
             "2026-10-25",
@@ -544,31 +544,31 @@
           "derivedQuarters": [
             "2026-10-25"
           ],
-          "anchorPrice": 328.26,
+          "anchorPrice": 317.75,
           "anchorVerified": true,
           "anchorSource": "data/price-quotes.json"
         }
       },
       "forwardPEByBasis": {
         "NTM": {
-          "value": 16.9041,
+          "value": 16.3865,
           "verified": false,
           "sourceCount": 1,
           "perSource": {
-            "cnbc": 16.9041
+            "cnbc": 16.3865
           },
           "deltaPct": null
         }
       }
     },
     "LRCX": {
-      "updated": "2026-12-19",
+      "updated": "2026-12-22",
       "agent": "refresher",
-      "asOf": "2026-12-19",
-      "trailingPE": 29.3392,
+      "asOf": "2026-12-22",
+      "trailingPE": 28.439,
       "eps": 6.7207,
       "trailingVerified": true,
-      "forwardPE": 19.3124,
+      "forwardPE": 18.7199,
       "forwardPEBasis": "NTM",
       "forwardEps": 10.21,
       "forwardVerified": false,
@@ -577,14 +577,14 @@
       "notApplicable": false,
       "perSource": {
         "cnbc": {
-          "trailingPE": 29.3392,
+          "trailingPE": 28.439,
           "eps": 6.7207,
-          "forwardPE": 19.3124,
+          "forwardPE": 18.7199,
           "forwardPEBasis": "NTM",
           "forwardEps": 10.21
         },
         "sec-xbrl": {
-          "trailingPE": 29.39,
+          "trailingPE": 28.48,
           "epsUsed": 6.71,
           "quartersUsed": [
             "2026-09-27",
@@ -595,31 +595,31 @@
           "derivedQuarters": [
             "2026-06-28"
           ],
-          "anchorPrice": 197.18,
+          "anchorPrice": 191.13,
           "anchorVerified": true,
           "anchorSource": "data/price-quotes.json"
         }
       },
       "forwardPEByBasis": {
         "NTM": {
-          "value": 19.3124,
+          "value": 18.7199,
           "verified": false,
           "sourceCount": 1,
           "perSource": {
-            "cnbc": 19.3124
+            "cnbc": 18.7199
           },
           "deltaPct": null
         }
       }
     },
     "KLAC": {
-      "updated": "2026-12-19",
+      "updated": "2026-12-22",
       "agent": "refresher",
-      "asOf": "2026-12-19",
-      "trailingPE": 38.2423,
+      "asOf": "2026-12-22",
+      "trailingPE": 36.7959,
       "eps": 3.9961,
       "trailingVerified": true,
-      "forwardPE": 24.5573,
+      "forwardPE": 23.6285,
       "forwardPEBasis": "NTM",
       "forwardEps": 6.223,
       "forwardVerified": false,
@@ -628,14 +628,14 @@
       "notApplicable": false,
       "perSource": {
         "cnbc": {
-          "trailingPE": 38.2423,
+          "trailingPE": 36.7959,
           "eps": 3.9961,
-          "forwardPE": 24.5573,
+          "forwardPE": 23.6285,
           "forwardPEBasis": "NTM",
           "forwardEps": 6.223
         },
         "sec-xbrl": {
-          "trailingPE": 38.3,
+          "trailingPE": 36.85,
           "epsUsed": 3.99,
           "quartersUsed": [
             "2026-09-30",
@@ -646,31 +646,31 @@
           "derivedQuarters": [
             "2026-06-30"
           ],
-          "anchorPrice": 152.82,
+          "anchorPrice": 147.04,
           "anchorVerified": true,
           "anchorSource": "data/price-quotes.json"
         }
       },
       "forwardPEByBasis": {
         "NTM": {
-          "value": 24.5573,
+          "value": 23.6285,
           "verified": false,
           "sourceCount": 1,
           "perSource": {
-            "cnbc": 24.5573
+            "cnbc": 23.6285
           },
           "deltaPct": null
         }
       }
     },
     "MSFT": {
-      "updated": "2026-12-19",
+      "updated": "2026-12-22",
       "agent": "refresher",
-      "asOf": "2026-12-19",
-      "trailingPE": 23.6116,
+      "asOf": "2026-12-22",
+      "trailingPE": 23.9568,
       "eps": 19.1495,
       "trailingVerified": true,
-      "forwardPE": 21.7788,
+      "forwardPE": 22.0972,
       "forwardPEBasis": "NTM",
       "forwardEps": 20.761,
       "forwardVerified": false,
@@ -679,14 +679,14 @@
       "notApplicable": false,
       "perSource": {
         "cnbc": {
-          "trailingPE": 23.6116,
+          "trailingPE": 23.9568,
           "eps": 19.1495,
-          "forwardPE": 21.7788,
+          "forwardPE": 22.0972,
           "forwardPEBasis": "NTM",
           "forwardEps": 20.761
         },
         "sec-xbrl": {
-          "trailingPE": 23.61,
+          "trailingPE": 23.96,
           "epsUsed": 19.15,
           "quartersUsed": [
             "2026-09-30",
@@ -697,31 +697,31 @@
           "derivedQuarters": [
             "2026-06-30"
           ],
-          "anchorPrice": 452.15,
+          "anchorPrice": 458.76,
           "anchorVerified": true,
           "anchorSource": "data/price-quotes.json"
         }
       },
       "forwardPEByBasis": {
         "NTM": {
-          "value": 21.7788,
+          "value": 22.0972,
           "verified": false,
           "sourceCount": 1,
           "perSource": {
-            "cnbc": 21.7788
+            "cnbc": 22.0972
           },
           "deltaPct": null
         }
       }
     },
     "META": {
-      "updated": "2026-12-19",
+      "updated": "2026-12-22",
       "agent": "refresher",
-      "asOf": "2026-12-19",
-      "trailingPE": 27.9797,
+      "asOf": "2026-12-22",
+      "trailingPE": 28.3736,
       "eps": 25.4635,
       "trailingVerified": false,
-      "forwardPE": 22.4503,
+      "forwardPE": 22.7663,
       "forwardPEBasis": "NTM",
       "forwardEps": 31.735,
       "forwardVerified": false,
@@ -730,14 +730,14 @@
       "notApplicable": false,
       "perSource": {
         "cnbc": {
-          "trailingPE": 27.9797,
+          "trailingPE": 28.3736,
           "eps": 25.4635,
-          "forwardPE": 22.4503,
+          "forwardPE": 22.7663,
           "forwardPEBasis": "NTM",
           "forwardEps": 31.735
         },
         "sec-xbrl": {
-          "trailingPE": 24.3,
+          "trailingPE": 24.64,
           "epsUsed": 29.32,
           "quartersUsed": [
             "2026-09-30",
@@ -748,47 +748,47 @@
           "derivedQuarters": [
             "2025-12-31"
           ],
-          "anchorPrice": 712.46,
+          "anchorPrice": 722.49,
           "anchorVerified": true,
           "anchorSource": "data/price-quotes.json"
         }
       },
       "forwardPEByBasis": {
         "NTM": {
-          "value": 22.4503,
+          "value": 22.7663,
           "verified": false,
           "sourceCount": 1,
           "perSource": {
-            "cnbc": 22.4503
+            "cnbc": 22.7663
           },
           "deltaPct": null
         }
       }
     },
     "TSLA": {
-      "updated": "2026-12-19",
+      "updated": "2026-12-22",
       "agent": "refresher",
-      "asOf": "2026-12-19",
-      "trailingPE": 472.7524,
+      "asOf": "2026-12-22",
+      "trailingPE": 470.601,
       "eps": 0.832,
       "trailingVerified": false,
-      "forwardPE": 217.5498,
+      "forwardPE": 216.7996,
       "forwardPEBasis": "NTM",
-      "forwardEps": 1.808,
+      "forwardEps": 1.806,
       "forwardVerified": false,
       "verified": false,
       "sourceCount": 2,
       "notApplicable": false,
       "perSource": {
         "cnbc": {
-          "trailingPE": 472.7524,
+          "trailingPE": 470.601,
           "eps": 0.832,
-          "forwardPE": 217.5498,
+          "forwardPE": 216.7996,
           "forwardPEBasis": "NTM",
-          "forwardEps": 1.808
+          "forwardEps": 1.806
         },
         "sec-xbrl": {
-          "trailingPE": 432.23,
+          "trailingPE": 430.26,
           "epsUsed": 0.91,
           "quartersUsed": [
             "2026-09-30",
@@ -799,31 +799,31 @@
           "derivedQuarters": [
             "2025-12-31"
           ],
-          "anchorPrice": 393.33,
+          "anchorPrice": 391.54,
           "anchorVerified": true,
           "anchorSource": "data/price-quotes.json"
         }
       },
       "forwardPEByBasis": {
         "NTM": {
-          "value": 217.5498,
+          "value": 216.7996,
           "verified": false,
           "sourceCount": 1,
           "perSource": {
-            "cnbc": 217.5498
+            "cnbc": 216.7996
           },
           "deltaPct": null
         }
       }
     },
     "ORCL": {
-      "updated": "2026-12-19",
+      "updated": "2026-12-22",
       "agent": "refresher",
-      "asOf": "2026-12-19",
-      "trailingPE": 20.5988,
+      "asOf": "2026-12-22",
+      "trailingPE": 20.6878,
       "eps": 5.8479,
       "trailingVerified": true,
-      "forwardPE": 13.3252,
+      "forwardPE": 13.3827,
       "forwardPEBasis": "NTM",
       "forwardEps": 9.04,
       "forwardVerified": false,
@@ -832,14 +832,14 @@
       "notApplicable": false,
       "perSource": {
         "cnbc": {
-          "trailingPE": 20.5988,
+          "trailingPE": 20.6878,
           "eps": 5.8479,
-          "forwardPE": 13.3252,
+          "forwardPE": 13.3827,
           "forwardPEBasis": "NTM",
           "forwardEps": 9.04
         },
         "sec-xbrl": {
-          "trailingPE": 20.56,
+          "trailingPE": 20.65,
           "epsUsed": 5.86,
           "quartersUsed": [
             "2026-11-30",
@@ -850,31 +850,31 @@
           "derivedQuarters": [
             "2026-05-31"
           ],
-          "anchorPrice": 120.46,
+          "anchorPrice": 120.98,
           "anchorVerified": true,
           "anchorSource": "data/price-quotes.json"
         }
       },
       "forwardPEByBasis": {
         "NTM": {
-          "value": 13.3252,
+          "value": 13.3827,
           "verified": false,
           "sourceCount": 1,
           "perSource": {
-            "cnbc": 13.3252
+            "cnbc": 13.3827
           },
           "deltaPct": null
         }
       }
     },
     "SNOW": {
-      "updated": "2026-12-19",
+      "updated": "2026-12-22",
       "agent": "refresher",
-      "asOf": "2026-12-19",
+      "asOf": "2026-12-22",
       "trailingPE": null,
       "eps": -2.9562,
       "trailingVerified": false,
-      "forwardPE": 103.5393,
+      "forwardPE": 104.2556,
       "forwardPEBasis": "NTM",
       "forwardEps": 2.848,
       "forwardVerified": false,
@@ -885,7 +885,7 @@
         "cnbc": {
           "trailingPE": null,
           "eps": -2.9562,
-          "forwardPE": 103.5393,
+          "forwardPE": 104.2556,
           "forwardPEBasis": "NTM",
           "forwardEps": 2.848
         },
@@ -901,31 +901,31 @@
           "derivedQuarters": [
             "2026-01-31"
           ],
-          "anchorPrice": 294.88,
+          "anchorPrice": 296.92,
           "anchorVerified": true,
           "anchorSource": "data/price-quotes.json"
         }
       },
       "forwardPEByBasis": {
         "NTM": {
-          "value": 103.5393,
+          "value": 104.2556,
           "verified": false,
           "sourceCount": 1,
           "perSource": {
-            "cnbc": 103.5393
+            "cnbc": 104.2556
           },
           "deltaPct": null
         }
       }
     },
     "CRWD": {
-      "updated": "2026-12-19",
+      "updated": "2026-12-22",
       "agent": "refresher",
-      "asOf": "2026-12-19",
-      "trailingPE": 2230.2448,
+      "asOf": "2026-12-22",
+      "trailingPE": 2238.8112,
       "eps": 0.1144,
       "trailingVerified": false,
-      "forwardPE": 165.3532,
+      "forwardPE": 165.9883,
       "forwardPEBasis": "NTM",
       "forwardEps": 1.543,
       "forwardVerified": false,
@@ -934,14 +934,14 @@
       "notApplicable": false,
       "perSource": {
         "cnbc": {
-          "trailingPE": 2230.2448,
+          "trailingPE": 2238.8112,
           "eps": 0.1144,
-          "forwardPE": 165.3532,
+          "forwardPE": 165.9883,
           "forwardPEBasis": "NTM",
           "forwardEps": 1.543
         },
         "sec-xbrl": {
-          "trailingPE": 25514,
+          "trailingPE": 25612,
           "epsUsed": 0.01,
           "quartersUsed": [
             "2026-10-31",
@@ -952,31 +952,31 @@
           "derivedQuarters": [
             "2026-01-31"
           ],
-          "anchorPrice": 255.14,
+          "anchorPrice": 256.12,
           "anchorVerified": true,
           "anchorSource": "data/price-quotes.json"
         }
       },
       "forwardPEByBasis": {
         "NTM": {
-          "value": 165.3532,
+          "value": 165.9883,
           "verified": false,
           "sourceCount": 1,
           "perSource": {
-            "cnbc": 165.3532
+            "cnbc": 165.9883
           },
           "deltaPct": null
         }
       }
     },
     "INTC": {
-      "updated": "2026-12-19",
+      "updated": "2026-12-22",
       "agent": "refresher",
-      "asOf": "2026-12-19",
+      "asOf": "2026-12-22",
       "trailingPE": null,
       "eps": -2.3914,
       "trailingVerified": false,
-      "forwardPE": 43.1401,
+      "forwardPE": 43.4336,
       "forwardPEBasis": "NTM",
       "forwardEps": 1.363,
       "forwardVerified": false,
@@ -987,7 +987,7 @@
         "cnbc": {
           "trailingPE": null,
           "eps": -2.3914,
-          "forwardPE": 43.1401,
+          "forwardPE": 43.4336,
           "forwardPEBasis": "NTM",
           "forwardEps": 1.363
         },
@@ -1003,47 +1003,47 @@
           "derivedQuarters": [
             "2025-12-27"
           ],
-          "anchorPrice": 58.8,
+          "anchorPrice": 59.2,
           "anchorVerified": true,
           "anchorSource": "data/price-quotes.json"
         }
       },
       "forwardPEByBasis": {
         "NTM": {
-          "value": 43.1401,
+          "value": 43.4336,
           "verified": false,
           "sourceCount": 1,
           "perSource": {
-            "cnbc": 43.1401
+            "cnbc": 43.4336
           },
           "deltaPct": null
         }
       }
     },
     "PANW": {
-      "updated": "2026-12-19",
+      "updated": "2026-12-22",
       "agent": "refresher",
-      "asOf": "2026-12-19",
-      "trailingPE": 794.9282,
+      "asOf": "2026-12-22",
+      "trailingPE": 804.4031,
       "eps": 0.6132,
       "trailingVerified": false,
-      "forwardPE": 111.2392,
+      "forwardPE": 112.5394,
       "forwardPEBasis": "NTM",
-      "forwardEps": 4.382,
+      "forwardEps": 4.383,
       "forwardVerified": false,
       "verified": false,
       "sourceCount": 2,
       "notApplicable": false,
       "perSource": {
         "cnbc": {
-          "trailingPE": 794.9282,
+          "trailingPE": 804.4031,
           "eps": 0.6132,
-          "forwardPE": 111.2392,
+          "forwardPE": 112.5394,
           "forwardPEBasis": "NTM",
-          "forwardEps": 4.382
+          "forwardEps": 4.383
         },
         "sec-xbrl": {
-          "trailingPE": 974.9,
+          "trailingPE": 986.52,
           "epsUsed": 0.5,
           "quartersUsed": [
             "2026-10-31",
@@ -1054,31 +1054,31 @@
           "derivedQuarters": [
             "2026-07-31"
           ],
-          "anchorPrice": 487.45,
+          "anchorPrice": 493.26,
           "anchorVerified": true,
           "anchorSource": "data/price-quotes.json"
         }
       },
       "forwardPEByBasis": {
         "NTM": {
-          "value": 111.2392,
+          "value": 112.5394,
           "verified": false,
           "sourceCount": 1,
           "perSource": {
-            "cnbc": 111.2392
+            "cnbc": 112.5394
           },
           "deltaPct": null
         }
       }
     },
     "SNDK": {
-      "updated": "2026-12-19",
+      "updated": "2026-12-22",
       "agent": "refresher",
-      "asOf": "2026-12-19",
-      "trailingPE": 5.9369,
+      "asOf": "2026-12-22",
+      "trailingPE": 5.9066,
       "eps": 15.5503,
       "trailingVerified": false,
-      "forwardPE": 3.0086,
+      "forwardPE": 2.9933,
       "forwardPEBasis": "NTM",
       "forwardEps": 30.685,
       "forwardVerified": false,
@@ -1087,9 +1087,9 @@
       "notApplicable": false,
       "perSource": {
         "cnbc": {
-          "trailingPE": 5.9369,
+          "trailingPE": 5.9066,
           "eps": 15.5503,
-          "forwardPE": 3.0086,
+          "forwardPE": 2.9933,
           "forwardPEBasis": "NTM",
           "forwardEps": 30.685
         },
@@ -1105,25 +1105,25 @@
           "derivedQuarters": [
             "2026-07-03"
           ],
-          "anchorPrice": 92.32,
+          "anchorPrice": 91.85,
           "anchorVerified": true,
           "anchorSource": "data/price-quotes.json"
         }
       },
       "forwardPEByBasis": {
         "NTM": {
-          "value": 3.0086,
+          "value": 2.9933,
           "verified": false,
           "sourceCount": 1,
           "perSource": {
-            "cnbc": 3.0086
+            "cnbc": 2.9933
           },
           "deltaPct": null
         }
       }
     },
     "TSMU": {
-      "updated": "2026-12-19",
+      "updated": "2026-12-22",
       "agent": "refresher",
       "trailingPE": null,
       "forwardPE": null,
@@ -1135,7 +1135,7 @@
       "etfAsOf": null
     },
     "SOXL": {
-      "updated": "2026-12-19",
+      "updated": "2026-12-22",
       "agent": "refresher",
       "trailingPE": null,
       "forwardPE": null,
@@ -1169,12 +1169,12 @@
       "reason": "stockanalysis:extract_miss"
     },
     {
-      "symbol": "NVDA",
+      "symbol": "MU",
       "source": "stockanalysis",
       "reason": "stockanalysis:extract_miss"
     },
     {
-      "symbol": "MU",
+      "symbol": "TSM",
       "source": "stockanalysis",
       "reason": "stockanalysis:extract_miss"
     },
@@ -1184,7 +1184,7 @@
       "reason": "stockanalysis:extract_miss"
     },
     {
-      "symbol": "TSM",
+      "symbol": "NVDA",
       "source": "stockanalysis",
       "reason": "stockanalysis:extract_miss"
     },
@@ -1199,12 +1199,32 @@
       "reason": "stockanalysis:extract_miss"
     },
     {
+      "symbol": "AMAT",
+      "source": "stockanalysis",
+      "reason": "stockanalysis:extract_miss"
+    },
+    {
       "symbol": "LRCX",
       "source": "stockanalysis",
       "reason": "stockanalysis:extract_miss"
     },
     {
+      "symbol": "KLAC",
+      "source": "stockanalysis",
+      "reason": "stockanalysis:extract_miss"
+    },
+    {
+      "symbol": "TSM",
+      "source": "sec-xbrl",
+      "reason": "sec:http_404"
+    },
+    {
       "symbol": "MSFT",
+      "source": "stockanalysis",
+      "reason": "stockanalysis:extract_miss"
+    },
+    {
+      "symbol": "TSLA",
       "source": "stockanalysis",
       "reason": "stockanalysis:extract_miss"
     },
@@ -1219,22 +1239,7 @@
       "reason": "stockanalysis:extract_miss"
     },
     {
-      "symbol": "TSM",
-      "source": "sec-xbrl",
-      "reason": "sec:http_404"
-    },
-    {
-      "symbol": "KLAC",
-      "source": "stockanalysis",
-      "reason": "stockanalysis:extract_miss"
-    },
-    {
       "symbol": "SNOW",
-      "source": "stockanalysis",
-      "reason": "stockanalysis:extract_miss"
-    },
-    {
-      "symbol": "AMAT",
       "source": "stockanalysis",
       "reason": "stockanalysis:extract_miss"
     },
@@ -1244,17 +1249,12 @@
       "reason": "stockanalysis:extract_miss"
     },
     {
-      "symbol": "PANW",
-      "source": "stockanalysis",
-      "reason": "stockanalysis:extract_miss"
-    },
-    {
-      "symbol": "TSLA",
-      "source": "stockanalysis",
-      "reason": "stockanalysis:extract_miss"
-    },
-    {
       "symbol": "INTC",
+      "source": "stockanalysis",
+      "reason": "stockanalysis:extract_miss"
+    },
+    {
+      "symbol": "PANW",
       "source": "stockanalysis",
       "reason": "stockanalysis:extract_miss"
     },
