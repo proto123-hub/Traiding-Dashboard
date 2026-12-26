@@ -1,7 +1,7 @@
 {
   "note": "Owned by refresher agent + GitHub Actions data-refresh workflow (scripts/scrape-fundamentals.mjs). Supersedes the prior validator/WebSearch-synthesis phase — see data/README.md for the ownership history. trailingPE = CNBC's reported TTM PE (falls back to stockanalysis.com, then a SEC-XBRL-computed figure anchored to the verified close in data/price-quotes.json). trailingVerified = TTM diluted EPS agreement (CNBC vs SEC-XBRL, and stockanalysis when it exposes EPS) within tolerance.trailingEps — see tolerance.trailingPE for the wider raw-PE fallback comparison used only when no source exposes a separate EPS figure. forwardPE/forwardPEBasis = the NTM-basis consensus figure when available (CNBC feps, falls back to stockanalysis, then the nearest NASDAQ FY-basis estimate — see forwardPEBasisNote when that fallback fires). forwardPEByBasis carries every basis independently, each verified only against another source on the SAME basis — forward P/Es on different bases are NEVER cross-verified or averaged (see reports/designs/2026-08-18-fundamentals-scraper.md §2). verified (top-level, back-compat) is UNCHANGED semantics: true only if BOTH trailingVerified AND forwardVerified pass — expect this to be rare under basis-aware forward verification; trailingVerified is the more informative signal going forward. ETFs get notApplicable plus real expenseRatio/aum/etfBeta from NASDAQ's ETF summary.",
-  "updated": "2026-12-25T01:09:24Z",
-  "asOfDate": "2026-12-25",
+  "updated": "2026-12-26T01:00:12Z",
+  "asOfDate": "2026-12-26",
   "agent": "refresher",
   "sources": [
     "cnbc",
@@ -16,9 +16,9 @@
   },
   "fundamentals": {
     "GOOGL": {
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "agent": "refresher",
-      "asOf": "2026-12-25",
+      "asOf": "2026-12-26",
       "trailingPE": 15.2921,
       "eps": 19.1543,
       "trailingVerified": true,
@@ -67,9 +67,9 @@
       }
     },
     "CLS": {
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "agent": "refresher",
-      "asOf": "2026-12-25",
+      "asOf": "2026-12-26",
       "trailingPE": 21.6603,
       "eps": 10.5719,
       "trailingVerified": true,
@@ -118,9 +118,9 @@
       }
     },
     "AVGO": {
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "agent": "refresher",
-      "asOf": "2026-12-25",
+      "asOf": "2026-12-26",
       "trailingPE": 42.7809,
       "eps": 9.3121,
       "trailingVerified": true,
@@ -169,9 +169,9 @@
       }
     },
     "MRVL": {
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "agent": "refresher",
-      "asOf": "2026-12-25",
+      "asOf": "2026-12-26",
       "trailingPE": 101.639,
       "eps": 1.5802,
       "trailingVerified": true,
@@ -220,9 +220,9 @@
       }
     },
     "MU": {
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "agent": "refresher",
-      "asOf": "2026-12-25",
+      "asOf": "2026-12-26",
       "trailingPE": 6.859,
       "eps": 110.8315,
       "trailingVerified": true,
@@ -271,9 +271,9 @@
       }
     },
     "TSM": {
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "agent": "refresher",
-      "asOf": "2026-12-25",
+      "asOf": "2026-12-26",
       "trailingPE": 22.5812,
       "eps": 15.4159,
       "trailingVerified": false,
@@ -307,9 +307,9 @@
       "note": "TSM is a Taiwan 20-F foreign private issuer — SEC XBRL companyconcept has no quarterly EarningsPerShareDiluted facts (annual-only reporting); sec-xbrl leg not attempted for this reason, not a fetch failure."
     },
     "PLTR": {
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "agent": "refresher",
-      "asOf": "2026-12-25",
+      "asOf": "2026-12-26",
       "trailingPE": 145.8929,
       "eps": 1.4268,
       "trailingVerified": true,
@@ -358,15 +358,15 @@
       }
     },
     "NVDA": {
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "agent": "refresher",
-      "asOf": "2026-12-25",
+      "asOf": "2026-12-26",
       "trailingPE": 15.2394,
       "eps": 9.3068,
       "trailingVerified": true,
-      "forwardPE": 9.8193,
+      "forwardPE": 9.8037,
       "forwardPEBasis": "NTM",
-      "forwardEps": 14.444,
+      "forwardEps": 14.467,
       "forwardVerified": false,
       "verified": false,
       "sourceCount": 2,
@@ -375,9 +375,9 @@
         "cnbc": {
           "trailingPE": 15.2394,
           "eps": 9.3068,
-          "forwardPE": 9.8193,
+          "forwardPE": 9.8037,
           "forwardPEBasis": "NTM",
-          "forwardEps": 14.444
+          "forwardEps": 14.467
         },
         "sec-xbrl": {
           "trailingPE": 15.23,
@@ -398,20 +398,20 @@
       },
       "forwardPEByBasis": {
         "NTM": {
-          "value": 9.8193,
+          "value": 9.8037,
           "verified": false,
           "sourceCount": 1,
           "perSource": {
-            "cnbc": 9.8193
+            "cnbc": 9.8037
           },
           "deltaPct": null
         }
       }
     },
     "AMD": {
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "agent": "refresher",
-      "asOf": "2026-12-25",
+      "asOf": "2026-12-26",
       "trailingPE": 103.1142,
       "eps": 4.6657,
       "trailingVerified": false,
@@ -460,9 +460,9 @@
       }
     },
     "ARM": {
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "agent": "refresher",
-      "asOf": "2026-12-25",
+      "asOf": "2026-12-26",
       "trailingPE": 211.7694,
       "eps": 0.8726,
       "trailingVerified": true,
@@ -511,9 +511,9 @@
       }
     },
     "AMAT": {
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "agent": "refresher",
-      "asOf": "2026-12-25",
+      "asOf": "2026-12-26",
       "trailingPE": 23.5719,
       "eps": 12.6218,
       "trailingVerified": true,
@@ -562,9 +562,9 @@
       }
     },
     "LRCX": {
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "agent": "refresher",
-      "asOf": "2026-12-25",
+      "asOf": "2026-12-26",
       "trailingPE": 26.6416,
       "eps": 6.7207,
       "trailingVerified": true,
@@ -613,9 +613,9 @@
       }
     },
     "KLAC": {
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "agent": "refresher",
-      "asOf": "2026-12-25",
+      "asOf": "2026-12-26",
       "trailingPE": 34.6838,
       "eps": 3.9961,
       "trailingVerified": true,
@@ -664,9 +664,9 @@
       }
     },
     "MSFT": {
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "agent": "refresher",
-      "asOf": "2026-12-25",
+      "asOf": "2026-12-26",
       "trailingPE": 24.3677,
       "eps": 19.1495,
       "trailingVerified": true,
@@ -715,9 +715,9 @@
       }
     },
     "META": {
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "agent": "refresher",
-      "asOf": "2026-12-25",
+      "asOf": "2026-12-26",
       "trailingPE": 28.9391,
       "eps": 25.4635,
       "trailingVerified": false,
@@ -766,9 +766,9 @@
       }
     },
     "TSLA": {
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "agent": "refresher",
-      "asOf": "2026-12-25",
+      "asOf": "2026-12-26",
       "trailingPE": 472.9808,
       "eps": 0.832,
       "trailingVerified": false,
@@ -817,15 +817,15 @@
       }
     },
     "ORCL": {
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "agent": "refresher",
-      "asOf": "2026-12-25",
+      "asOf": "2026-12-26",
       "trailingPE": 20.527,
       "eps": 5.8479,
       "trailingVerified": true,
-      "forwardPE": 13.267,
+      "forwardPE": 13.2729,
       "forwardPEBasis": "NTM",
-      "forwardEps": 9.048,
+      "forwardEps": 9.044,
       "forwardVerified": false,
       "verified": false,
       "sourceCount": 2,
@@ -834,9 +834,9 @@
         "cnbc": {
           "trailingPE": 20.527,
           "eps": 5.8479,
-          "forwardPE": 13.267,
+          "forwardPE": 13.2729,
           "forwardPEBasis": "NTM",
-          "forwardEps": 9.048
+          "forwardEps": 9.044
         },
         "sec-xbrl": {
           "trailingPE": 20.48,
@@ -857,20 +857,20 @@
       },
       "forwardPEByBasis": {
         "NTM": {
-          "value": 13.267,
+          "value": 13.2729,
           "verified": false,
           "sourceCount": 1,
           "perSource": {
-            "cnbc": 13.267
+            "cnbc": 13.2729
           },
           "deltaPct": null
         }
       }
     },
     "SNOW": {
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "agent": "refresher",
-      "asOf": "2026-12-25",
+      "asOf": "2026-12-26",
       "trailingPE": null,
       "eps": -2.9562,
       "trailingVerified": false,
@@ -919,9 +919,9 @@
       }
     },
     "CRWD": {
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "agent": "refresher",
-      "asOf": "2026-12-25",
+      "asOf": "2026-12-26",
       "trailingPE": 2269.5804,
       "eps": 0.1144,
       "trailingVerified": false,
@@ -970,9 +970,9 @@
       }
     },
     "INTC": {
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "agent": "refresher",
-      "asOf": "2026-12-25",
+      "asOf": "2026-12-26",
       "trailingPE": null,
       "eps": -2.3914,
       "trailingVerified": false,
@@ -1021,9 +1021,9 @@
       }
     },
     "PANW": {
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "agent": "refresher",
-      "asOf": "2026-12-25",
+      "asOf": "2026-12-26",
       "trailingPE": 816.9439,
       "eps": 0.6132,
       "trailingVerified": false,
@@ -1072,9 +1072,9 @@
       }
     },
     "SNDK": {
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "agent": "refresher",
-      "asOf": "2026-12-25",
+      "asOf": "2026-12-26",
       "trailingPE": 5.6243,
       "eps": 15.5503,
       "trailingVerified": false,
@@ -1123,7 +1123,7 @@
       }
     },
     "TSMU": {
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "agent": "refresher",
       "trailingPE": null,
       "forwardPE": null,
@@ -1135,7 +1135,7 @@
       "etfAsOf": null
     },
     "SOXL": {
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "agent": "refresher",
       "trailingPE": null,
       "forwardPE": null,
@@ -1159,17 +1159,12 @@
       "reason": "stockanalysis:extract_miss"
     },
     {
-      "symbol": "CLS",
-      "source": "stockanalysis",
-      "reason": "stockanalysis:extract_miss"
-    },
-    {
       "symbol": "MRVL",
       "source": "stockanalysis",
       "reason": "stockanalysis:extract_miss"
     },
     {
-      "symbol": "NVDA",
+      "symbol": "CLS",
       "source": "stockanalysis",
       "reason": "stockanalysis:extract_miss"
     },
@@ -1189,9 +1184,9 @@
       "reason": "stockanalysis:extract_miss"
     },
     {
-      "symbol": "TSM",
-      "source": "sec-xbrl",
-      "reason": "sec:http_404"
+      "symbol": "NVDA",
+      "source": "stockanalysis",
+      "reason": "stockanalysis:extract_miss"
     },
     {
       "symbol": "AMD",
@@ -1209,12 +1204,12 @@
       "reason": "stockanalysis:extract_miss"
     },
     {
-      "symbol": "LRCX",
+      "symbol": "KLAC",
       "source": "stockanalysis",
       "reason": "stockanalysis:extract_miss"
     },
     {
-      "symbol": "KLAC",
+      "symbol": "LRCX",
       "source": "stockanalysis",
       "reason": "stockanalysis:extract_miss"
     },
@@ -1224,12 +1219,12 @@
       "reason": "stockanalysis:extract_miss"
     },
     {
-      "symbol": "META",
+      "symbol": "TSLA",
       "source": "stockanalysis",
       "reason": "stockanalysis:extract_miss"
     },
     {
-      "symbol": "TSLA",
+      "symbol": "META",
       "source": "stockanalysis",
       "reason": "stockanalysis:extract_miss"
     },
@@ -1254,14 +1249,19 @@
       "reason": "stockanalysis:extract_miss"
     },
     {
+      "symbol": "PANW",
+      "source": "stockanalysis",
+      "reason": "stockanalysis:extract_miss"
+    },
+    {
       "symbol": "SNDK",
       "source": "stockanalysis",
       "reason": "stockanalysis:extract_miss"
     },
     {
-      "symbol": "PANW",
-      "source": "stockanalysis",
-      "reason": "stockanalysis:extract_miss"
+      "symbol": "TSM",
+      "source": "sec-xbrl",
+      "reason": "sec:http_404"
     },
     {
       "symbol": "TSMU",
