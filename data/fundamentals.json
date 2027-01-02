@@ -1,7 +1,7 @@
 {
   "note": "Owned by refresher agent + GitHub Actions data-refresh workflow (scripts/scrape-fundamentals.mjs). Supersedes the prior validator/WebSearch-synthesis phase — see data/README.md for the ownership history. trailingPE = CNBC's reported TTM PE (falls back to stockanalysis.com, then a SEC-XBRL-computed figure anchored to the verified close in data/price-quotes.json). trailingVerified = TTM diluted EPS agreement (CNBC vs SEC-XBRL, and stockanalysis when it exposes EPS) within tolerance.trailingEps — see tolerance.trailingPE for the wider raw-PE fallback comparison used only when no source exposes a separate EPS figure. forwardPE/forwardPEBasis = the NTM-basis consensus figure when available (CNBC feps, falls back to stockanalysis, then the nearest NASDAQ FY-basis estimate — see forwardPEBasisNote when that fallback fires). forwardPEByBasis carries every basis independently, each verified only against another source on the SAME basis — forward P/Es on different bases are NEVER cross-verified or averaged (see reports/designs/2026-08-18-fundamentals-scraper.md §2). verified (top-level, back-compat) is UNCHANGED semantics: true only if BOTH trailingVerified AND forwardVerified pass — expect this to be rare under basis-aware forward verification; trailingVerified is the more informative signal going forward. ETFs get notApplicable plus real expenseRatio/aum/etfBeta from NASDAQ's ETF summary.",
-  "updated": "2027-01-01T01:51:16Z",
-  "asOfDate": "2027-01-01",
+  "updated": "2027-01-02T01:53:09Z",
+  "asOfDate": "2027-01-02",
   "agent": "refresher",
   "sources": [
     "cnbc",
@@ -16,9 +16,9 @@
   },
   "fundamentals": {
     "GOOGL": {
-      "updated": "2027-01-01",
+      "updated": "2027-01-02",
       "agent": "refresher",
-      "asOf": "2027-01-01",
+      "asOf": "2027-01-02",
       "trailingPE": 14.6834,
       "eps": 19.1543,
       "trailingVerified": true,
@@ -67,9 +67,9 @@
       }
     },
     "CLS": {
-      "updated": "2027-01-01",
+      "updated": "2027-01-02",
       "agent": "refresher",
-      "asOf": "2027-01-01",
+      "asOf": "2027-01-02",
       "trailingPE": 21.2355,
       "eps": 10.5719,
       "trailingVerified": true,
@@ -118,9 +118,9 @@
       }
     },
     "AVGO": {
-      "updated": "2027-01-01",
+      "updated": "2027-01-02",
       "agent": "refresher",
-      "asOf": "2027-01-01",
+      "asOf": "2027-01-02",
       "trailingPE": 41.5427,
       "eps": 9.3121,
       "trailingVerified": true,
@@ -169,9 +169,9 @@
       }
     },
     "MRVL": {
-      "updated": "2027-01-01",
+      "updated": "2027-01-02",
       "agent": "refresher",
-      "asOf": "2027-01-01",
+      "asOf": "2027-01-02",
       "trailingPE": 98.4306,
       "eps": 1.5802,
       "trailingVerified": true,
@@ -220,9 +220,9 @@
       }
     },
     "MU": {
-      "updated": "2027-01-01",
+      "updated": "2027-01-02",
       "agent": "refresher",
-      "asOf": "2027-01-01",
+      "asOf": "2027-01-02",
       "trailingPE": 6.1357,
       "eps": 110.8315,
       "trailingVerified": true,
@@ -271,9 +271,9 @@
       }
     },
     "TSM": {
-      "updated": "2027-01-01",
+      "updated": "2027-01-02",
       "agent": "refresher",
-      "asOf": "2027-01-01",
+      "asOf": "2027-01-02",
       "trailingPE": 21.9961,
       "eps": 15.4159,
       "trailingVerified": false,
@@ -307,9 +307,9 @@
       "note": "TSM is a Taiwan 20-F foreign private issuer — SEC XBRL companyconcept has no quarterly EarningsPerShareDiluted facts (annual-only reporting); sec-xbrl leg not attempted for this reason, not a fetch failure."
     },
     "PLTR": {
-      "updated": "2027-01-01",
+      "updated": "2027-01-02",
       "agent": "refresher",
-      "asOf": "2027-01-01",
+      "asOf": "2027-01-02",
       "trailingPE": 147.561,
       "eps": 1.4268,
       "trailingVerified": true,
@@ -358,9 +358,9 @@
       }
     },
     "NVDA": {
-      "updated": "2027-01-01",
+      "updated": "2027-01-02",
       "agent": "refresher",
-      "asOf": "2027-01-01",
+      "asOf": "2027-01-02",
       "trailingPE": 14.4894,
       "eps": 9.3068,
       "trailingVerified": true,
@@ -409,15 +409,15 @@
       }
     },
     "AMD": {
-      "updated": "2027-01-01",
+      "updated": "2027-01-02",
       "agent": "refresher",
-      "asOf": "2027-01-01",
+      "asOf": "2027-01-02",
       "trailingPE": 99.9571,
       "eps": 4.6657,
       "trailingVerified": false,
-      "forwardPE": 31.0272,
+      "forwardPE": 30.9963,
       "forwardPEBasis": "NTM",
-      "forwardEps": 15.031,
+      "forwardEps": 15.046,
       "forwardVerified": false,
       "verified": false,
       "sourceCount": 2,
@@ -426,9 +426,9 @@
         "cnbc": {
           "trailingPE": 99.9571,
           "eps": 4.6657,
-          "forwardPE": 31.0272,
+          "forwardPE": 30.9963,
           "forwardPEBasis": "NTM",
-          "forwardEps": 15.031
+          "forwardEps": 15.046
         },
         "sec-xbrl": {
           "trailingPE": 101.38,
@@ -449,20 +449,20 @@
       },
       "forwardPEByBasis": {
         "NTM": {
-          "value": 31.0272,
+          "value": 30.9963,
           "verified": false,
           "sourceCount": 1,
           "perSource": {
-            "cnbc": 31.0272
+            "cnbc": 30.9963
           },
           "deltaPct": null
         }
       }
     },
     "ARM": {
-      "updated": "2027-01-01",
+      "updated": "2027-01-02",
       "agent": "refresher",
-      "asOf": "2027-01-01",
+      "asOf": "2027-01-02",
       "trailingPE": 196.6078,
       "eps": 0.8726,
       "trailingVerified": true,
@@ -511,9 +511,9 @@
       }
     },
     "AMAT": {
-      "updated": "2027-01-01",
+      "updated": "2027-01-02",
       "agent": "refresher",
-      "asOf": "2027-01-01",
+      "asOf": "2027-01-02",
       "trailingPE": 22.6782,
       "eps": 12.6218,
       "trailingVerified": true,
@@ -562,9 +562,9 @@
       }
     },
     "LRCX": {
-      "updated": "2027-01-01",
+      "updated": "2027-01-02",
       "agent": "refresher",
-      "asOf": "2027-01-01",
+      "asOf": "2027-01-02",
       "trailingPE": 25.6357,
       "eps": 6.7207,
       "trailingVerified": true,
@@ -613,9 +613,9 @@
       }
     },
     "KLAC": {
-      "updated": "2027-01-01",
+      "updated": "2027-01-02",
       "agent": "refresher",
-      "asOf": "2027-01-01",
+      "asOf": "2027-01-02",
       "trailingPE": 33.5928,
       "eps": 3.9961,
       "trailingVerified": true,
@@ -664,9 +664,9 @@
       }
     },
     "MSFT": {
-      "updated": "2027-01-01",
+      "updated": "2027-01-02",
       "agent": "refresher",
-      "asOf": "2027-01-01",
+      "asOf": "2027-01-02",
       "trailingPE": 23.881,
       "eps": 19.1495,
       "trailingVerified": true,
@@ -715,9 +715,9 @@
       }
     },
     "META": {
-      "updated": "2027-01-01",
+      "updated": "2027-01-02",
       "agent": "refresher",
-      "asOf": "2027-01-01",
+      "asOf": "2027-01-02",
       "trailingPE": 27.6133,
       "eps": 25.4635,
       "trailingVerified": false,
@@ -766,9 +766,9 @@
       }
     },
     "TSLA": {
-      "updated": "2027-01-01",
+      "updated": "2027-01-02",
       "agent": "refresher",
-      "asOf": "2027-01-01",
+      "asOf": "2027-01-02",
       "trailingPE": 468.738,
       "eps": 0.832,
       "trailingVerified": false,
@@ -817,9 +817,9 @@
       }
     },
     "ORCL": {
-      "updated": "2027-01-01",
+      "updated": "2027-01-02",
       "agent": "refresher",
-      "asOf": "2027-01-01",
+      "asOf": "2027-01-02",
       "trailingPE": 18.988,
       "eps": 5.8479,
       "trailingVerified": true,
@@ -868,9 +868,9 @@
       }
     },
     "SNOW": {
-      "updated": "2027-01-01",
+      "updated": "2027-01-02",
       "agent": "refresher",
-      "asOf": "2027-01-01",
+      "asOf": "2027-01-02",
       "trailingPE": null,
       "eps": -2.9562,
       "trailingVerified": false,
@@ -919,9 +919,9 @@
       }
     },
     "CRWD": {
-      "updated": "2027-01-01",
+      "updated": "2027-01-02",
       "agent": "refresher",
-      "asOf": "2027-01-01",
+      "asOf": "2027-01-02",
       "trailingPE": 2356.3811,
       "eps": 0.1144,
       "trailingVerified": false,
@@ -970,15 +970,15 @@
       }
     },
     "INTC": {
-      "updated": "2027-01-01",
+      "updated": "2027-01-02",
       "agent": "refresher",
-      "asOf": "2027-01-01",
+      "asOf": "2027-01-02",
       "trailingPE": null,
       "eps": -2.3914,
       "trailingVerified": false,
-      "forwardPE": 40.7337,
+      "forwardPE": 40.8536,
       "forwardPEBasis": "NTM",
-      "forwardEps": 1.363,
+      "forwardEps": 1.359,
       "forwardVerified": false,
       "verified": false,
       "sourceCount": 0,
@@ -987,9 +987,9 @@
         "cnbc": {
           "trailingPE": null,
           "eps": -2.3914,
-          "forwardPE": 40.7337,
+          "forwardPE": 40.8536,
           "forwardPEBasis": "NTM",
-          "forwardEps": 1.363
+          "forwardEps": 1.359
         },
         "sec-xbrl": {
           "trailingPE": null,
@@ -1010,20 +1010,20 @@
       },
       "forwardPEByBasis": {
         "NTM": {
-          "value": 40.7337,
+          "value": 40.8536,
           "verified": false,
           "sourceCount": 1,
           "perSource": {
-            "cnbc": 40.7337
+            "cnbc": 40.8536
           },
           "deltaPct": null
         }
       }
     },
     "PANW": {
-      "updated": "2027-01-01",
+      "updated": "2027-01-02",
       "agent": "refresher",
-      "asOf": "2027-01-01",
+      "asOf": "2027-01-02",
       "trailingPE": 838.5029,
       "eps": 0.6132,
       "trailingVerified": false,
@@ -1072,9 +1072,9 @@
       }
     },
     "SNDK": {
-      "updated": "2027-01-01",
+      "updated": "2027-01-02",
       "agent": "refresher",
-      "asOf": "2027-01-01",
+      "asOf": "2027-01-02",
       "trailingPE": 5.387,
       "eps": 15.5503,
       "trailingVerified": false,
@@ -1123,7 +1123,7 @@
       }
     },
     "TSMU": {
-      "updated": "2027-01-01",
+      "updated": "2027-01-02",
       "agent": "refresher",
       "trailingPE": null,
       "forwardPE": null,
@@ -1135,7 +1135,7 @@
       "etfAsOf": null
     },
     "SOXL": {
-      "updated": "2027-01-01",
+      "updated": "2027-01-02",
       "agent": "refresher",
       "trailingPE": null,
       "forwardPE": null,
@@ -1149,12 +1149,12 @@
   },
   "failures": [
     {
-      "symbol": "MRVL",
+      "symbol": "CLS",
       "source": "stockanalysis",
       "reason": "stockanalysis:extract_miss"
     },
     {
-      "symbol": "AVGO",
+      "symbol": "MRVL",
       "source": "stockanalysis",
       "reason": "stockanalysis:extract_miss"
     },
@@ -1164,7 +1164,7 @@
       "reason": "stockanalysis:extract_miss"
     },
     {
-      "symbol": "CLS",
+      "symbol": "AVGO",
       "source": "stockanalysis",
       "reason": "stockanalysis:extract_miss"
     },
@@ -1219,17 +1219,17 @@
       "reason": "stockanalysis:extract_miss"
     },
     {
-      "symbol": "TSM",
-      "source": "sec-xbrl",
-      "reason": "sec:http_404"
-    },
-    {
       "symbol": "META",
       "source": "stockanalysis",
       "reason": "stockanalysis:extract_miss"
     },
     {
       "symbol": "TSLA",
+      "source": "stockanalysis",
+      "reason": "stockanalysis:extract_miss"
+    },
+    {
+      "symbol": "SNOW",
       "source": "stockanalysis",
       "reason": "stockanalysis:extract_miss"
     },
@@ -1244,14 +1244,9 @@
       "reason": "stockanalysis:extract_miss"
     },
     {
-      "symbol": "INTC",
-      "source": "stockanalysis",
-      "reason": "stockanalysis:extract_miss"
-    },
-    {
-      "symbol": "SNOW",
-      "source": "stockanalysis",
-      "reason": "stockanalysis:extract_miss"
+      "symbol": "TSM",
+      "source": "sec-xbrl",
+      "reason": "sec:http_404"
     },
     {
       "symbol": "PANW",
@@ -1260,6 +1255,11 @@
     },
     {
       "symbol": "SNDK",
+      "source": "stockanalysis",
+      "reason": "stockanalysis:extract_miss"
+    },
+    {
+      "symbol": "INTC",
       "source": "stockanalysis",
       "reason": "stockanalysis:extract_miss"
     },
